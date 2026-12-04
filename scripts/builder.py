@@ -1,7 +1,7 @@
 """Validate project definitions and prepare Extension Builder inputs.
 
 The compiled fixtures substitute the documented placeholders locally. Makeblock
-owns the actual transcoder and .mext export.
+owns the actual desktop transcoder and official export.
 """
 import json
 import re
@@ -136,10 +136,10 @@ def main():
                 shutil.copyfile(driver / "LICENSE", bundle / "LICENSE-LoRa")
     elif mode == "fixtures":
         prototype = target / "builder_probe"
-        (prototype / "src").mkdir(parents=True, exist_ok=True)
-        for filename, destination in (("IndustrialProbe.h", "src/IndustrialProbe.h"),
-                                      ("probe.ino.txt", "builder_probe.ino")):
-            shutil.copyfile(ROOT / "docs/prototype" / filename, prototype / destination)
+        probe_path = ROOT / "docs/prototype"
+        probe_definition, _ = read_extension(probe_path)
+        stage_sources(probe_path, prototype / "src", driver)
+        render_fixture([probe_definition], prototype)
         for name, indices in (("builder_modbus", (0,)), ("builder_lora", (1,)), ("builder_combined", (0, 1))):
             directory = target / name
             for index in indices:

@@ -1,0 +1,9 @@
+{
+  "name": "Prova di packaging industriale",
+  "category": "Prova LED",
+  "blocks": {
+    "probeSet": "imposta il LED di prova a @VALUE",
+    "probeValue": "valore del LED di prova",
+    "probeIsOn": "LED di prova acceso?"
+  }
+}

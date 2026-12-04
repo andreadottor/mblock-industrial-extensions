@@ -1,0 +1,9 @@
+{
+  "name": "Industrial packaging probe",
+  "category": "LED probe",
+  "blocks": {
+    "probeSet": "set probe LED to @VALUE",
+    "probeValue": "probe LED value",
+    "probeIsOn": "probe LED on?"
+  }
+}

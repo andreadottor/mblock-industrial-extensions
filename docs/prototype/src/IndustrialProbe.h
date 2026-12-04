@@ -9,3 +9,7 @@ inline void industrialProbeSet(bool on) {
 inline bool industrialProbeIsOn() {
     return digitalRead(LED_BUILTIN) == HIGH;
 }
+
+inline int industrialProbeValue() {
+    return industrialProbeIsOn() ? 1 : 0;
+}

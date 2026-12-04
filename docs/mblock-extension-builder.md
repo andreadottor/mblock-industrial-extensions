@@ -2,9 +2,9 @@
 
 The target is the existing **Arduino Uno** device in **mBlock 5 desktop, Upload
 mode**. These are independent Device Extensions. The JSON files are project
-inputs for generating worksheets and compile fixtures. The official export is
-created by Makeblock's authenticated Extension Builder. The desktop import and
-transcoder behavior still need the checks listed below.
+inputs for generating offline MEXT candidates, worksheets and compile fixtures.
+Use this guide to create official exports through Makeblock's authenticated
+Extension Builder and verify them in the desktop client.
 
 ## Prepare the inputs
 
@@ -18,7 +18,7 @@ driver sources under distinctive filenames and their upstream MIT license.
 ## Export in Extension Builder
 
 1. Sign in at [Extension Builder](https://ext.mblock.cc/). If this is the first
-   export, complete the [two-block prototype](prototype/README.md) first.
+   export, complete the [three-block prototype](prototype/README.md) first.
 2. Open **My Plugin → My Extension → Add extension**. Select **Default Arduino
    template**, Arduino Uno as the supported device, and PC as the platform.
    If your Builder exposes target selection only in the Universal template, use
@@ -74,15 +74,23 @@ driver sources under distinctive filenames and their upstream MIT license.
    a client restart using the installed private extensions. There are two
    projects for lesson 05, one per node.
 
-Makeblock documents the official download and drag-to-import process and
-provides a reference third-party library example. The public Arduino broadcast
-attachment contains an official `arduino_broadcast.mext`; it serves as an
-import example. The cited guides provide no documented offline exporter for authoring these
-extensions from source files. For future automation,
-preserve an officially exported probe as a local reference and compare
-round trips through Builder and desktop. Confirm Makeblock's documented
-interface and terms before redistributing any tool-generated export.
-The local build never treats an Arduino compilation as client validation.
+## Prepare a GitHub Release
+
+Use a regular Chrome window on a trusted workstation to sign in to Extension
+Builder and download both private exports. Complete the desktop checklist and
+record the app and device versions, language checks, generated code and
+compilation in the release notes. Keep the two original files under their
+release names. On subsequent exports edit the existing private entries by
+their stable ID and increment their versions.
+
+Create a draft GitHub Release for the version tag (`vX.Y.Z`) and attach the verified
+`modbus-rtu.mext` and `lora.mext` exports. Run **Prepare MEXT release** from
+Actions for the same tag. It checks the ZIPs and their extension identities
+and attaches `SHA256SUMS` and `installation.md` to the draft. Review the
+draft before publishing. The workflow never publishes to the extension store.
+
+The [format analysis](mext-format.md) documents the offline candidates and
+the observed difference between runtime and Builder authoring data.
 
 [Arduino template](https://support.makeblock.com/hc/en-us/articles/15235345872023) ·
 [Device extension configuration](https://support.makeblock.com/hc/en-us/articles/15236012027287) ·

@@ -1,0 +1,35 @@
+{
+  "id": "industrial_probe_scratch",
+  "version": "0.1.0",
+  "device": "Arduino Uno",
+  "platform": "mBlock PC",
+  "language": "ArduinoC",
+  "template": "Default Arduino",
+  "mode": "Upload",
+  "header": "\"src/IndustrialProbe.h\"",
+  "category": {
+    "id": "industrial_probe_blocks",
+    "color": "#436879",
+    "icon": "assets/category.svg"
+  },
+  "blocks": [
+    {
+      "id": "probeSet",
+      "type": "Command",
+      "inputs": [{"name": "VALUE", "type": "Number", "default": 1}],
+      "code": "industrialProbeSet((/*{VALUE}*/) != 0);"
+    },
+    {
+      "id": "probeValue",
+      "type": "Number",
+      "inputs": [],
+      "code": "(industrialProbeValue())"
+    },
+    {
+      "id": "probeIsOn",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "(industrialProbeIsOn())"
+    }
+  ]
+}
