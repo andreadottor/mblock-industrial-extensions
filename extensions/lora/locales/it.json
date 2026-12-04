@@ -1,0 +1,23 @@
+{
+  "name": "LoRa per mBlock",
+  "category": "LoRa",
+  "blocks": {
+    "beginLoRa": "inizializza LoRa a @MHZ MHz",
+    "configureLoRaPins": "configura pin LoRa CS @CS reset @RESET DIO0 @DIO0",
+    "setLoRaPower": "imposta potenza LoRa a @DBM dBm",
+    "setLoRaSpreadingFactor": "imposta spreading factor LoRa a @SF",
+    "setLoRaBandwidth": "imposta larghezza banda LoRa a @KHZ kHz",
+    "setLoRaSyncWord": "imposta parola di sincronizzazione LoRa a @WORD",
+    "sendLoRaText": "invia messaggio LoRa @TEXT",
+    "updateLoRa": "aggiorna ricezione LoRa",
+    "loRaInitialized": "LoRa inizializzato?",
+    "newLoRaMessage": "nuovo messaggio LoRa disponibile?",
+    "loRaTxSucceeded": "ultima trasmissione LoRa riuscita?",
+    "lastLoRaMessage": "ultimo messaggio LoRa ricevuto",
+    "lastLoRaRssi": "RSSI ultimo messaggio LoRa",
+    "lastLoRaSnr": "SNR ultimo messaggio LoRa",
+    "lastLoRaLength": "lunghezza ultimo messaggio LoRa in byte",
+    "loRaError": "codice ultimo errore LoRa",
+    "lastLoRaByte": "byte @INDEX dell’ultimo messaggio LoRa"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Modbus RTU per mBlock",
+  "category": "Modbus RTU",
+  "blocks": {
+    "beginModbus": "inizializza Modbus RTU a @BAUD baud",
+    "setModbusTimeout": "imposta timeout Modbus a @MS ms",
+    "readHoldingRegisters": "leggi holding register dal dispositivo @DEVICE inizio @START quantità @COUNT",
+    "readInputRegisters": "leggi input register dal dispositivo @DEVICE inizio @START quantità @COUNT",
+    "unsignedRegister": "valore senza segno del registro letto @INDEX",
+    "signedRegister": "valore con segno del registro letto @INDEX",
+    "registerCount": "numero di registri ricevuti",
+    "modbusError": "codice ultimo errore Modbus",
+    "modbusException": "codice ultima eccezione Modbus",
+    "modbusInitialized": "Modbus inizializzato?",
+    "modbusReadSucceeded": "ultima lettura Modbus riuscita?"
+  }
+}

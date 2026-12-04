@@ -1,0 +1,177 @@
+{
+  "id": "industrial_lora_p2p",
+  "version": "0.1.0",
+  "device": "Arduino Uno",
+  "platform": "mBlock PC",
+  "language": "ArduinoC",
+  "template": "Default Arduino",
+  "mode": "Upload",
+  "header": "\"src/IndustrialLoRa.h\"",
+  "category": {
+    "id": "industrial_lora_p2p_blocks",
+    "color": "#7351A1",
+    "icon": "assets/category.svg"
+  },
+  "blocks": [
+    {
+      "id": "beginLoRa",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "MHZ",
+          "type": "Number",
+          "default": 868.3
+        }
+      ],
+      "code": "industrialLoRa.begin((/*{MHZ}*/));"
+    },
+    {
+      "id": "configureLoRaPins",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "CS",
+          "type": "Number",
+          "default": 10
+        },
+        {
+          "name": "RESET",
+          "type": "Number",
+          "default": 9
+        },
+        {
+          "name": "DIO0",
+          "type": "Number",
+          "default": -1
+        }
+      ],
+      "code": "industrialLoRa.configurePins((/*{CS}*/), (/*{RESET}*/), (/*{DIO0}*/));"
+    },
+    {
+      "id": "setLoRaPower",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "DBM",
+          "type": "Number",
+          "default": 10
+        }
+      ],
+      "code": "industrialLoRa.setPower((/*{DBM}*/));"
+    },
+    {
+      "id": "setLoRaSpreadingFactor",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "SF",
+          "type": "Number",
+          "default": 7
+        }
+      ],
+      "code": "industrialLoRa.setSpreadingFactor((/*{SF}*/));"
+    },
+    {
+      "id": "setLoRaBandwidth",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "KHZ",
+          "type": "Number",
+          "default": 125
+        }
+      ],
+      "code": "industrialLoRa.setBandwidth((/*{KHZ}*/));"
+    },
+    {
+      "id": "setLoRaSyncWord",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "WORD",
+          "type": "Number",
+          "default": 18
+        }
+      ],
+      "code": "industrialLoRa.setSyncWord((/*{WORD}*/));"
+    },
+    {
+      "id": "sendLoRaText",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "TEXT",
+          "type": "String",
+          "default": "ciao"
+        }
+      ],
+      "code": "industrialLoRa.send((/*{TEXT}*/));"
+    },
+    {
+      "id": "updateLoRa",
+      "type": "Command",
+      "inputs": [],
+      "code": "industrialLoRa.update();"
+    },
+    {
+      "id": "loRaInitialized",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "(industrialLoRa.initialized())"
+    },
+    {
+      "id": "newLoRaMessage",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "(industrialLoRa.hasNewMessage())"
+    },
+    {
+      "id": "loRaTxSucceeded",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "(industrialLoRa.txSucceeded())"
+    },
+    {
+      "id": "lastLoRaMessage",
+      "type": "String",
+      "inputs": [],
+      "code": "(String(industrialLoRa.message()))"
+    },
+    {
+      "id": "lastLoRaRssi",
+      "type": "Number",
+      "inputs": [],
+      "code": "(industrialLoRa.rssi())"
+    },
+    {
+      "id": "lastLoRaSnr",
+      "type": "Number",
+      "inputs": [],
+      "code": "(industrialLoRa.snr())"
+    },
+    {
+      "id": "lastLoRaLength",
+      "type": "Number",
+      "inputs": [],
+      "code": "(industrialLoRa.length())"
+    },
+    {
+      "id": "loRaError",
+      "type": "Number",
+      "inputs": [],
+      "code": "(industrialLoRa.error())"
+    },
+    {
+      "id": "lastLoRaByte",
+      "type": "Number",
+      "inputs": [
+        {
+          "name": "INDEX",
+          "type": "Number",
+          "default": 0
+        }
+      ],
+      "code": "(industrialLoRa.messageByte((/*{INDEX}*/)))"
+    }
+  ]
+}

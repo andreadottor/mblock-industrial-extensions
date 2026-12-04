@@ -1,0 +1,139 @@
+{
+  "id": "industrial_modbus_rtu",
+  "version": "0.1.0",
+  "device": "Arduino Uno",
+  "platform": "mBlock PC",
+  "language": "ArduinoC",
+  "template": "Default Arduino",
+  "mode": "Upload",
+  "header": "\"src/IndustrialModbus.h\"",
+  "category": {
+    "id": "industrial_modbus_rtu_blocks",
+    "color": "#155D9A",
+    "icon": "assets/category.svg"
+  },
+  "blocks": [
+    {
+      "id": "beginModbus",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "BAUD",
+          "type": "Number",
+          "default": 9600
+        }
+      ],
+      "code": "industrialModbus.begin((/*{BAUD}*/));"
+    },
+    {
+      "id": "setModbusTimeout",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "MS",
+          "type": "Number",
+          "default": 500
+        }
+      ],
+      "code": "industrialModbus.setTimeout((/*{MS}*/));"
+    },
+    {
+      "id": "readHoldingRegisters",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "DEVICE",
+          "type": "Number",
+          "default": 1
+        },
+        {
+          "name": "START",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "COUNT",
+          "type": "Number",
+          "default": 4
+        }
+      ],
+      "code": "industrialModbus.readHolding((/*{DEVICE}*/), (/*{START}*/), (/*{COUNT}*/));"
+    },
+    {
+      "id": "readInputRegisters",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "DEVICE",
+          "type": "Number",
+          "default": 1
+        },
+        {
+          "name": "START",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "COUNT",
+          "type": "Number",
+          "default": 4
+        }
+      ],
+      "code": "industrialModbus.readInput((/*{DEVICE}*/), (/*{START}*/), (/*{COUNT}*/));"
+    },
+    {
+      "id": "unsignedRegister",
+      "type": "Number",
+      "inputs": [
+        {
+          "name": "INDEX",
+          "type": "Number",
+          "default": 0
+        }
+      ],
+      "code": "(industrialModbus.unsignedValue((/*{INDEX}*/)))"
+    },
+    {
+      "id": "signedRegister",
+      "type": "Number",
+      "inputs": [
+        {
+          "name": "INDEX",
+          "type": "Number",
+          "default": 0
+        }
+      ],
+      "code": "(industrialModbus.signedValue((/*{INDEX}*/)))"
+    },
+    {
+      "id": "registerCount",
+      "type": "Number",
+      "inputs": [],
+      "code": "(industrialModbus.count())"
+    },
+    {
+      "id": "modbusError",
+      "type": "Number",
+      "inputs": [],
+      "code": "(industrialModbus.error())"
+    },
+    {
+      "id": "modbusException",
+      "type": "Number",
+      "inputs": [],
+      "code": "(industrialModbus.exception())"
+    },
+    {
+      "id": "modbusInitialized",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "(industrialModbus.initialized())"
+    },
+    {
+      "id": "modbusReadSucceeded",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "(industrialModbus.readSucceeded())"
+    }
+  ]
+}
