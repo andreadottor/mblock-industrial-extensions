@@ -26,3 +26,4 @@ fi
     "$driver/LoRa.cpp" -o "$temp/lora_driver"
 "$temp/lora_driver"
 echo "LoRa driver polling and CRC tests passed"
+python3 tests/packaging/test_mext.py "$toolchain/patched/LoRa"

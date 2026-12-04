@@ -14,4 +14,5 @@ for extension in modbus-rtu lora; do
     tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
         -C "$temp" -czf "$root/dist/$extension-builder.tar.gz" "$extension"
 done
-printf 'Builder bundles created in dist/. Export .mext files through Makeblock Extension Builder.\n'
+python3 "$root/scripts/mext.py" build "$root/dist" "$driver"
+printf 'Created Builder bundles and structurally validated MEXT candidates in dist/.\n'

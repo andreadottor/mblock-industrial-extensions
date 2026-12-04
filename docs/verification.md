@@ -11,7 +11,7 @@ bound, rather than a runtime high-water measurement.
 | builder_combined | 9958 | 433 | 1615 | 4 |
 | builder_lora | 7290 | 215 | 1833 | 4 |
 | builder_modbus | 3682 | 229 | 1819 | 4 |
-| builder_probe | 828 | 9 | 2039 | 4 |
+| builder_probe | 860 | 11 | 2037 | 4 |
 | 01-soil-sensor | 4164 | 231 | 1817 | 4 |
 | 02-multiple-sensors | 4402 | 261 | 1787 | 4 |
 | 03-lora-transmitter | 4014 | 195 | 1853 | 4 |
@@ -45,11 +45,12 @@ program before setting a classroom runtime limit.
 
 `scripts/test.sh` uses UBSan for the native tests, checks all 28 block
 definitions against both locales, and runs an SPI register fake against
-the wrapper and actual patched driver. `scripts/build.sh` compiles the four locally
-substituted Builder fixtures and all six lesson sketches.
-`scripts/package.sh` stages the bilingual worksheets, icons, source and
-license notices for the official export. GitHub Actions syntax checked
-with actionlint 1.7.7. Paseo 0.18.2 recognized the three finite scripts.
+the wrapper and actual patched driver. It also checks the generated MEXT
+runtime, member allowlist, source and license bytes, and reproducibility.
+`scripts/build.sh` compiles four local fixtures and all six lesson sketches.
+`scripts/package.sh` produces the offline MEXT candidates and the manual
+Builder bundles. See the [format analysis](mext-format.md) for client checks.
+GitHub Actions syntax was checked with actionlint 1.7.7.
 
 No mBlock desktop import, export, transcode comparison or upload has
 been performed. Physical RS485 and radio behavior, shield coexistence,

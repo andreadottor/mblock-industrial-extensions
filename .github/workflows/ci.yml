@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Install pinned Arduino toolchain
         run: bash scripts/setup.sh
       - name: Test libraries and block definitions
@@ -20,7 +23,7 @@ jobs:
         run: bash scripts/build.sh
       - name: Publish memory summary
         run: cat dist/memory.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Prepare Extension Builder bundles
+      - name: Prepare Builder bundles and MEXT candidates
         run: bash scripts/package.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -30,3 +33,16 @@ jobs:
             dist/modbus-rtu-builder.tar.gz
             dist/lora-builder.tar.gz
             dist/memory.md
+      - name: Verify MEXT candidates and record checksums
+        run: |
+          python3 scripts/mext.py check dist .toolchain/patched/LoRa
+          cd dist
+          sha256sum modbus-rtu.mext lora.mext > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mext-candidates-for-desktop-testing
+          if-no-files-found: error
+          path: |
+            dist/modbus-rtu.mext
+            dist/lora.mext
+            dist/SHA256SUMS
