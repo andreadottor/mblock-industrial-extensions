@@ -1,0 +1,11 @@
+#include "src/IndustrialProbe.h"
+
+void setup() {
+    industrialProbeSet(false);
+    industrialProbeSet(true);
+    if (industrialProbeIsOn()) {
+        industrialProbeSet(false);
+    }
+}
+
+void loop() {}

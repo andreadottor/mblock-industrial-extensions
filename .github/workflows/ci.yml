@@ -1,0 +1,32 @@
+name: Arduino Uno verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Arduino toolchain
+        run: bash scripts/setup.sh
+      - name: Test libraries and block definitions
+        run: bash scripts/test.sh
+      - name: Compile examples and Builder fixtures
+        run: bash scripts/build.sh
+      - name: Publish memory summary
+        run: cat dist/memory.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Prepare Extension Builder bundles
+        run: bash scripts/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-builder-sources-and-memory-report
+          if-no-files-found: error
+          path: |
+            dist/modbus-rtu-builder.tar.gz
+            dist/lora-builder.tar.gz
+            dist/memory.md
