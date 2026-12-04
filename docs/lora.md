@@ -34,8 +34,10 @@ new message. The CRC provides error detection.
 and SNR (dB). Test newness immediately after each update. Reporters may
 be read repeatedly without consuming anything. The next update clears
 the flag and replaces the cache only if a new valid message arrives.
-A malformed packet leaves the last successful cache in place. A zero-byte
-RX indication is equivalent to no message in the upstream API. An
+A malformed or empty packet leaves the last successful cache in place.
+Empty packets leave continuous reception running. Starting a transmission
+discards any unread frame still in the radio's shared FIFO. Call
+**Update reception** before sending if you need to save that frame. An
 out-of-range byte reporter returns 0; byte indices are zero-based.
 Successful initialization resets receive and transmit state. Poll often.
 There is one cached message and no application-level queue. Half-duplex

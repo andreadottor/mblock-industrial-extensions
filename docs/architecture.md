@@ -27,8 +27,9 @@ sketch-local Builder source files.
 - **arduino-LoRa 0.8.0 (MIT)** handles SX127x SPI and packet handling. The pinned
   release is used reproducibly via Arduino Library Manager. The project
   applies small source changes: expose a read-and-clear TX completion
-  operation, keep continuous RX when a poll finds no packet, and discard
-  explicit-header frames that omit the payload CRC.
+  operation, keep continuous RX during empty polls or zero-length frames,
+  require a payload CRC for explicit-header frames, and clear unread RX
+  indications before TX reuses the FIFO.
   This preserves the driver and avoids a DIO0 interrupt or the unbounded
   synchronous transmit path. The source remains under upstream MIT with
   the original attribution. No proprietary Makeblock component is included.

@@ -197,7 +197,7 @@ void IndustrialLoRaRadio::update() {
     if (size <= 0) {
         return;
     }
-    // parsePacket leaves the radio idle after a received frame. Re-arming RX
+    // parsePacket leaves the radio idle after a non-empty frame. Re-arming RX
     // permits the next frame to replace a rejected FIFO without draining it.
     if (size > MaxMessage) {
         radio_.receive();

@@ -19,9 +19,10 @@ if ! [[ -f "$driver/LoRa.cpp" ]]; then
     echo "Run scripts/setup.sh to test the pinned LoRa driver." >&2
     exit 1
 fi
-# Compile the actual patched driver against a minimal SPI register fake.
+# Compile the wrapper and patched driver against a minimal SPI register fake.
 "${CXX:-g++}" -std=c++11 -Wall -Wextra -Wpedantic -fsanitize=undefined \
-    -fno-sanitize-recover=all -I tests/integration/fakes -I "$driver" \
-    tests/integration/lora_driver_test.cpp "$driver/LoRa.cpp" -o "$temp/lora_driver"
+    -fno-sanitize-recover=all -I tests/integration/fakes -I "$driver" -I extensions/lora/src \
+    tests/integration/lora_driver_test.cpp extensions/lora/src/IndustrialLoRa.cpp \
+    "$driver/LoRa.cpp" -o "$temp/lora_driver"
 "$temp/lora_driver"
 echo "LoRa driver polling and CRC tests passed"

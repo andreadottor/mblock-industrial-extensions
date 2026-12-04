@@ -23,11 +23,22 @@ public:
             return 0;
         }
         const uint8_t index = address & 0x7f;
-        if ((address & 0x80) == 0) {
+        const bool writing = (address & 0x80) != 0;
+        if (index == 0) { // RX and TX share a FIFO with an auto-incrementing pointer.
+            uint8_t& byte = fifo[registers[0x0d]++];
+            if (writing) {
+                byte = value;
+            }
+            return byte;
+        }
+        if (!writing) {
             return registers[index];
         }
         if (index == 0x12) { // SX127x IRQ flags clear on write-one.
             registers[index] &= ~value;
+        } else if (index == 0x01 && value == 0x83) {
+            registers[0x01] = 0x81; // Complete TX immediately and return to standby.
+            registers[0x12] |= 0x08; // TX_DONE leaves other flags untouched.
         } else {
             registers[index] = value;
         }
@@ -35,6 +46,7 @@ public:
     }
 
     uint8_t registers[128] = {};
+    uint8_t fifo[256] = {};
 
 private:
     uint8_t address = 0;

@@ -2,9 +2,11 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <string>
 
 using byte = uint8_t;
 using boolean = bool;
+using String = std::string;
 
 constexpr int LOW = 0;
 constexpr int HIGH = 1;
@@ -19,6 +21,10 @@ inline void digitalWrite(int, int) {}
 inline void pinMode(int, int) {}
 inline void delay(unsigned long) {}
 inline void yield() {}
+inline uint32_t millis() {
+    static uint32_t time = 0;
+    return ++time;
+}
 inline int digitalPinToInterrupt(int pin) { return pin; }
 inline void attachInterrupt(int, void (*)(), int) {}
 inline void detachInterrupt(int) {}

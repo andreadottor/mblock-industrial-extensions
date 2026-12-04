@@ -49,3 +49,21 @@ replace_once(destination / "src" / "LoRa.cpp",
              """  // Explicit headers carry the TX CRC setting. Reject frames without a payload CRC.
   if ((irqFlags & IRQ_RX_DONE_MASK) && (irqFlags & IRQ_PAYLOAD_CRC_ERROR_MASK) == 0 &&
       (_implicitHeaderMode || (readRegister(REG_HOP_CHANNEL) & CRC_ON_PAYLOAD_MASK))) {""")
+replace_once(destination / "src" / "LoRa.cpp",
+             "    // set FIFO address to current RX address\n"
+             "    writeRegister(REG_FIFO_ADDR_PTR, readRegister(REG_FIFO_RX_CURRENT_ADDR));\n",
+             """    // Empty frames have no payload to read. Leave continuous RX running.
+    if (packetLength == 0) {
+      return 0;
+    }
+
+    // set FIFO address to current RX address
+    writeRegister(REG_FIFO_ADDR_PTR, readRegister(REG_FIFO_RX_CURRENT_ADDR));
+""")
+replace_once(destination / "src" / "LoRa.cpp",
+             "  // put in standby mode\n  idle();\n\n  if (implicitHeader) {",
+             """  // Stop RX before dropping its flags and reusing the shared FIFO for TX.
+  idle();
+  writeRegister(REG_IRQ_FLAGS, IRQ_RX_DONE_MASK | IRQ_PAYLOAD_CRC_ERROR_MASK);
+
+  if (implicitHeader) {""")

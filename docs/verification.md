@@ -8,16 +8,16 @@ bound, rather than a runtime high-water measurement.
 
 | Sketch | Flash (B / 32256) | Static SRAM (B / 2048) | SRAM remaining (B) | Warnings |
 |---|---:|---:|---:|---:|
-| builder_combined | 9948 | 433 | 1615 | 4 |
-| builder_lora | 7280 | 215 | 1833 | 4 |
+| builder_combined | 9958 | 433 | 1615 | 4 |
+| builder_lora | 7290 | 215 | 1833 | 4 |
 | builder_modbus | 3682 | 229 | 1819 | 4 |
 | builder_probe | 828 | 9 | 2039 | 4 |
 | 01-soil-sensor | 4164 | 231 | 1817 | 4 |
 | 02-multiple-sensors | 4402 | 261 | 1787 | 4 |
-| 03-lora-transmitter | 4004 | 195 | 1853 | 4 |
-| 04-lora-receiver | 6552 | 380 | 1668 | 4 |
-| central_soil | 6588 | 388 | 1660 | 4 |
-| remote_soil | 10436 | 421 | 1627 | 4 |
+| 03-lora-transmitter | 4014 | 195 | 1853 | 4 |
+| 04-lora-receiver | 6550 | 380 | 1668 | 4 |
+| central_soil | 6586 | 388 | 1660 | 4 |
+| remote_soil | 10446 | 421 | 1627 | 4 |
 
 Each row's four warnings are the AVR core's unused `tag` parameters in
 `cores/arduino/new.cpp`. No project or LoRa driver warnings were emitted.
@@ -40,10 +40,12 @@ program before setting a classroom runtime limit.
 | Empty/oversize/embedded-NUL TX, busy radio, short write, failed start, timeout rollover and successful recovery | `boundsTransmissionAndRecoversAfterFailure` |
 | RX freshness, stable reporters, missing/oversize/malformed payload, cache replacement and reset | `cachesMessageAndMetricsUntilNextSuccessfulUpdate` |
 | Patched upstream CRC and continuous RX, disconnected radio and TX completion IRQ flag | `receivePollingRequiresCrcAndKeepsContinuousMode`, `txCompletionRequiresLiveRadioAndClearsFlag` |
+| An empty frame leaves continuous RX active and the next valid packet is received | `emptyFrameKeepsContinuousReception` |
+| A send discards unread RX before reusing the FIFO and preserves the last cached message | `sendDiscardsUnreadFrameBeforeReusingFifo` |
 
 `scripts/test.sh` uses UBSan for the native tests, checks all 28 block
 definitions against both locales, and runs an SPI register fake against
-the actual patched driver. `scripts/build.sh` compiles the four locally
+the wrapper and actual patched driver. `scripts/build.sh` compiles the four locally
 substituted Builder fixtures and all six lesson sketches.
 `scripts/package.sh` stages the bilingual worksheets, icons, source and
 license notices for the official export. GitHub Actions syntax checked
