@@ -10,8 +10,12 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    outputs:
+      built_at: ${{ steps.checksums.outputs.built_at }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -34,10 +38,28 @@ jobs:
             dist/lora-builder.tar.gz
             dist/memory.md
       - name: Verify MEXT candidates and record checksums
+        id: checksums
         run: |
           python3 scripts/mext.py check dist .toolchain/patched/LoRa
           cd dist
-          sha256sum modbus-rtu.mext lora.mext > SHA256SUMS
+          sha256sum modbus-rtu.mext lora.mext memory.md > SHA256SUMS
+          echo "built_at=$(date -u +'%Y-%m-%d %H:%M:%S UTC')" >> "$GITHUB_OUTPUT"
+      - name: Check extension versions against the release tag
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Expected a release tag in the form vX.Y.Z."
+            exit 1
+          fi
+          for extension in modbus-rtu lora; do
+            version=$(jq -er .version "extensions/$extension/blocks/definition.json")
+            if [[ "v$version" != "$RELEASE_TAG" ]]; then
+              echo "$extension declares $version, but the release tag is $RELEASE_TAG."
+              exit 1
+            fi
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: mext-candidates-for-desktop-testing
@@ -46,3 +68,69 @@ jobs:
             dist/modbus-rtu.mext
             dist/lora.mext
             dist/SHA256SUMS
+            dist/memory.md
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.event.deleted == false && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: mext-release-${{ github.ref_name }}
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mext-candidates-for-desktop-testing
+          path: release-assets
+      - name: Verify release assets
+        working-directory: release-assets
+        run: sha256sum --check SHA256SUMS
+      - name: Publish nightly or prepare versioned draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILT_AT: ${{ needs.verify.outputs.built_at }}
+        run: |
+          assets=(release-assets/{modbus-rtu.mext,lora.mext,SHA256SUMS,memory.md})
+          commit=$(git rev-parse HEAD)
+          notes=$(mktemp)
+          cat > "$notes" <<NOTES
+          Built from commit [${commit}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${commit}) on ${BUILT_AT}.
+
+          Automated checks cover the libraries, Arduino Uno compilation and MEXT structure.
+          mBlock 5 desktop compatibility and hardware acceptance require separate testing.
+          NOTES
+
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            main_ref=$(git ls-remote --exit-code origin refs/heads/main)
+            if [[ "$main_ref" != "$commit"$'\t'refs/heads/main ]]; then
+              echo "Main has advanced beyond $commit. Skipping this nightly."
+              exit 0
+            fi
+            nightly_ref=$(git ls-remote origin refs/tags/nightly)
+            git push --force-with-lease="refs/tags/nightly:${nightly_ref%%$'\t'*}" \
+              origin "$commit:refs/tags/nightly"
+            if gh release view nightly --json tagName > /dev/null; then
+              gh release upload nightly "${assets[@]}" --clobber
+              gh release edit nightly --title "Nightly Build" --notes-file "$notes" \
+                --prerelease --latest=false --draft=false
+            else
+              gh release create nightly "${assets[@]}" --verify-tag --title "Nightly Build" \
+                --prerelease --latest=false --notes-file "$notes"
+            fi
+          else
+            # Verify the tag still resolves to this build, including annotated tags.
+            remote_tag=$(git ls-remote --exit-code origin "$GITHUB_REF" "$GITHUB_REF^{}")
+            if ! grep -Fxq -e "$commit"$'\t'"$GITHUB_REF" -e "$commit"$'\t'"$GITHUB_REF^{}" <<< "$remote_tag"; then
+              echo "Release tag no longer points to $commit."
+              exit 1
+            fi
+            if gh release view "$GITHUB_REF_NAME" --json tagName > /dev/null; then
+              echo "A release already exists for $GITHUB_REF_NAME. Preserving its assets and review state."
+            else
+              gh release create "$GITHUB_REF_NAME" "${assets[@]}" --verify-tag --draft \
+                --generate-notes --notes-file "$notes"
+            fi
+          fi
