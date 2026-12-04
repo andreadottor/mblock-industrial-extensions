@@ -1,5 +1,21 @@
 # mBlock Industrial Extensions
 
+[![Arduino Uno verification](https://github.com/andreadottor/mblock-industrial-extensions/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/andreadottor/mblock-industrial-extensions/actions/workflows/ci.yml)
+
+## Download
+
+- [Modbus RTU nightly (.mext)](https://github.com/andreadottor/mblock-industrial-extensions/releases/download/nightly/modbus-rtu.mext)
+- [LoRa nightly (.mext)](https://github.com/andreadottor/mblock-industrial-extensions/releases/download/nightly/lora.mext)
+- [Latest stable release, when available](https://github.com/andreadottor/mblock-industrial-extensions/releases/latest)
+
+In **mBlock 5 desktop**, add **Arduino Uno** under **Devices**, drag the downloaded
+`.mext` files into the window, and add them under **Extensions → Device Extensions**.
+Select **Upload** mode to use the blocks. [Installation guide in Italian](docs/installation.md)
+
+Nightly builds pass automated tests, Arduino Uno compilation and MEXT structural
+checks. Desktop compatibility and hardware acceptance require separate testing.
+Versioned releases stay in draft until acceptance is confirmed.
+
 Two independent open-source device extensions for **Arduino Uno R3** in
 **mBlock 5 desktop Upload mode**. Students program the application with
 visual blocks. The Arduino C++ libraries implement hardware communication.
@@ -20,13 +36,6 @@ visual blocks. The Arduino C++ libraries implement hardware communication.
   [Modbus contract](docs/modbus-rtu.md), [LoRa contract and RF conditions](docs/lora.md),
   and [acceptance plan](docs/hardware-test-plan.md).
 
-## Install in mBlock 5
-
-Use the verified `modbus-rtu.mext` and `lora.mext` from
-[GitHub Releases](https://github.com/andreadottor/mblock-industrial-extensions/releases)
-when available. Follow the [Italian installation guide](docs/installation.md)
-to import them, add them to Arduino Uno and use the blocks in Upload mode.
-
 ## Compile and package on Ubuntu or Paseo
 
 Run these commands from the repository root in the Paseo workspace terminal.
@@ -43,7 +52,8 @@ bash scripts/package.sh
 The Paseo **package** script also runs `scripts/package.sh`. The command writes
 deterministic desktop candidates `dist/modbus-rtu.mext` and `dist/lora.mext`,
 plus two Builder source bundles. The build writes `dist/memory.md`.
-CI supplies the candidates as test artifacts. See the [format analysis](docs/mext-format.md)
+CI supplies the candidates as test artifacts and publishes them in the Nightly Build
+pre-release on successful builds of `main`. See the [format analysis](docs/mext-format.md)
 and [three-block probe](docs/prototype/README.md) for reproduction and validation.
 
 Desktop import, mBlock-generated Arduino code and physical acceptance are

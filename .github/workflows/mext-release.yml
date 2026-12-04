@@ -12,12 +12,17 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   prepare:
     if: inputs.desktop_verified
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: mext-release-${{ inputs.tag }}
+      queue: max
     env:
       GH_TOKEN: ${{ github.token }}
       RELEASE_TAG: ${{ inputs.tag }}
@@ -61,5 +66,6 @@ jobs:
                           or "arduinoc" not in manifest["codeTypes"]):
                       raise SystemExit(f"Unexpected MEXT structure or identity: {name}")
           PY
-          (cd "$assets" && sha256sum modbus-rtu.mext lora.mext > SHA256SUMS)
-          gh release upload "$RELEASE_TAG" "$assets/SHA256SUMS" docs/installation.md
+          gh release download "$RELEASE_TAG" --dir "$assets" --pattern memory.md
+          (cd "$assets" && sha256sum modbus-rtu.mext lora.mext memory.md > SHA256SUMS)
+          gh release upload "$RELEASE_TAG" "$assets/SHA256SUMS" docs/installation.md --clobber
