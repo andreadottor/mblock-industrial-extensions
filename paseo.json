@@ -1,0 +1,10 @@
+{
+  "worktree": {
+    "setup": "bash scripts/setup.sh"
+  },
+  "scripts": {
+    "test": { "command": "bash scripts/test.sh" },
+    "build": { "command": "bash scripts/build.sh" },
+    "package": { "command": "bash scripts/package.sh" }
+  }
+}

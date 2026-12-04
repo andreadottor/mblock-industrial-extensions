@@ -1,0 +1,27 @@
+# Installare in mBlock 5
+
+Queste estensioni si usano con **mBlock 5 desktop**, scheda **Arduino Uno**
+e modalità **Caricamento (Upload)**. L'insegnante prepara i file
+`modbus-rtu.mext` e `lora.mext` seguendo la [guida al Builder](mblock-extension-builder.md).
+I pacchetti Builder `.tar.gz` contengono i sorgenti e le schede dei blocchi.
+
+1. Apri mBlock 5 desktop e trascina nella finestra i due file `.mext`
+   esportati dal Builder.
+2. In **Dispositivi** aggiungi **Arduino Uno**. Con l'Uno selezionato,
+   apri **Estensioni → Estensioni dispositivo**. Aggiungi Modbus RTU, LoRa
+   o entrambi, secondo la lezione.
+3. Collega l'Uno via USB e seleziona la porta. Se c'è lo shield RS485,
+   porta il selettore su **PROG/OFF**.
+4. Seleziona **Upload**. Crea uno script sotto l'evento di avvio Arduino.
+   Inserisci i blocchi di inizializzazione prima dei blocchi di lettura
+   o trasmissione. Clicca **Carica**.
+5. Con RS485, passa a **RUN/ON** a caricamento concluso. I blocchi
+   operano ora sul dispositivo. Usa LED esterni, un display compatibile
+   o, per un Uno solo LoRa, un'uscita seriale disponibile in Upload.
+   I reporter dell'estensione restituiscono dati alla logica eseguita
+   sul microcontrollore.
+
+Ricostruisci i progetti seguendo le [lezioni](teaching-guide.md), quindi
+salvali dal client come `.mblock`. Le schede delle lezioni rappresentano
+i blocchi da trascinare. Gli sketch Arduino servono alle verifiche del
+progetto e non sono necessari in classe.

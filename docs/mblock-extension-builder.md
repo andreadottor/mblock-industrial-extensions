@@ -1,0 +1,91 @@
+# Build and export the two device extensions
+
+The target is the existing **Arduino Uno** device in **mBlock 5 desktop, Upload
+mode**. These are independent Device Extensions. The JSON files are project
+inputs for generating worksheets and compile fixtures. The official export is
+created by Makeblock's authenticated Extension Builder. The desktop import and
+transcoder behavior still need the checks listed below.
+
+## Prepare the inputs
+
+From the repository, run `bash scripts/setup.sh` and `bash scripts/package.sh`.
+Unpack each `*-builder.tar.gz` into a separate directory. Each contains
+`BLOCKS.md` with metadata, opcodes, shapes, bilingual strings, input defaults
+and a ready-to-copy ArduinoC expression or statement for every block. It also
+contains source files and the category icon. The LoRa bundle includes the pinned
+driver sources under distinctive filenames and their upstream MIT license.
+
+## Export in Extension Builder
+
+1. Sign in at [Extension Builder](https://ext.mblock.cc/). If this is the first
+   export, complete the [two-block prototype](prototype/README.md) first.
+2. Open **My Plugin → My Extension → Add extension**. Select **Default Arduino
+   template**, Arduino Uno as the supported device, and PC as the platform.
+   If your Builder exposes target selection only in the Universal template, use
+   Universal, explicitly configure the same device/platform and enable
+   **ArduinoC** in **Transcode settings**. Use **Device Extension** throughout.
+3. Enter the ID, version and English name from the worksheet. Enter the
+   corresponding one-line description: “Read Modbus RTU registers over
+   RS485 in Upload mode” or “Send and receive LoRa text in Upload mode”.
+4. Upload all the files *inside* the bundle's `src/` via **Add source file**
+   (default template) or **Transcode settings → Source file** (Universal).
+   Check each appears as `src/<filename>`. SPI is the Arduino core library.
+5. Under **Blocks settings**, create the worksheet's category with the
+   specified ID, color and SVG category icon. Remove any tutorial block
+   prefilled in the template. The standard Uno device supplies the event hat,
+   control, variables and operators used by the lessons.
+6. For every worksheet row, add the opcode, choose its exact **Command**,
+   **Number**, **Boolean** or **String** shape, and enter the English label.
+   Use the Builder's parameter control (space plus `@`) and enter the exact
+   uppercase input name, type and default from the worksheet. Keep Number
+   inputs numeric and the transmit input String with numeric priority off.
+   Keep the reading checkbox and default transcoding event option off.
+7. For each block, open **Upload transcode**. Paste the quoted header
+   from the worksheet into **include**. Paste the example verbatim into
+   **code**, including `/*{INPUT}*/` placeholders. Leave **declare**,
+   **setup**, **_loop** and Live handlers empty. Each header declares one
+   global instance defined in its own C++ translation unit. Initialization
+   commands emit code at their call site so their position and nesting matter.
+8. In **Translation settings**, add Italian, translate the name and all block
+   labels from the worksheet, and keep the same parameter references and
+   order. English is the source language. Save and preview both languages.
+9. In **My Extension**, use **Download** and **Download now**. Save the original
+   exports as `modbus-rtu.mext` and `lora.mext`. The external filename can change
+   while the stable ID stays embedded. Repeat for the second bundle. Public
+   publication is outside the private export workflow.
+
+## Client acceptance
+
+1. Drag both official exports into the desktop client and select **Devices →
+   Arduino Uno → Extensions → Device Extensions**. Add both categories to the
+   single Uno, switch to **Upload**, and start a script with the Uno upload
+   event hat.
+2. In English and Italian, check both categories, every shape, argument default,
+   and argument ordering. In the Arduino code view use two reads targeting
+   different IDs, an if with a Boolean reporter, nested numeric reporters,
+   and both a string literal and a joined string in LoRa send blocks. Check
+   include handling, source paths, quoted/escaped text and expected call order.
+   Compare with the local fixtures in `.toolchain/build/fixtures/`.
+3. With the shield in program position, compile and upload single-extension
+   and combined projects. Move the shield to run and use the physical test
+   plan to check behavior. Record desktop and Uno device extension versions,
+   generated source, Flash/SRAM and upload result.
+4. Save the five lesson projects in the desktop client and reopen them across
+   a client restart using the installed private extensions. There are two
+   projects for lesson 05, one per node.
+
+Makeblock documents the official download and drag-to-import process and
+provides a reference third-party library example. The public Arduino broadcast
+attachment contains an official `arduino_broadcast.mext`; it serves as an
+import example. The cited guides provide no documented offline exporter for authoring these
+extensions from source files. For future automation,
+preserve an officially exported probe as a local reference and compare
+round trips through Builder and desktop. Confirm Makeblock's documented
+interface and terms before redistributing any tool-generated export.
+The local build never treats an Arduino compilation as client validation.
+
+[Arduino template](https://support.makeblock.com/hc/en-us/articles/15235345872023) ·
+[Device extension configuration](https://support.makeblock.com/hc/en-us/articles/15236012027287) ·
+[Block types and parameters](https://support.makeblock.com/hc/en-us/articles/15235802242199) ·
+[Third-party files](https://support.makeblock.com/hc/en-us/articles/15264543414935) ·
+[Import and modify an export](https://support.makeblock.com/hc/en-us/articles/15233301107991)

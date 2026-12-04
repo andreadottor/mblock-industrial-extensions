@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "$0")/environment.sh"
+driver="$toolchain/patched/LoRa"
+if ! [[ -f "$driver/src/LoRa.cpp" ]]; then
+    echo "Run scripts/setup.sh first." >&2
+    exit 1
+fi
+temp=$(mktemp -d)
+trap 'rm -rf -- "$temp"' EXIT
+mkdir -p "$root/dist"
+python3 "$root/scripts/builder.py" package "$temp" "$driver"
+for extension in modbus-rtu lora; do
+    tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
+        -C "$temp" -czf "$root/dist/$extension-builder.tar.gz" "$extension"
+done
+printf 'Builder bundles created in dist/. Export .mext files through Makeblock Extension Builder.\n'
