@@ -13,6 +13,10 @@ echo "Modbus native tests passed"
     tests/lora/lora_test.cpp extensions/lora/src/IndustrialLoRa.cpp -o "$temp/lora"
 "$temp/lora"
 echo "LoRa native tests passed"
+"${CXX:-g++}" "${flags[@]}" -I extensions/nrf24/src \
+    tests/nrf24/nrf24_test.cpp extensions/nrf24/src/IndustrialNrf24.cpp -o "$temp/nrf24"
+"$temp/nrf24"
+echo "nRF24 native tests passed"
 python3 scripts/builder.py check
 driver="$toolchain/patched/LoRa/src"
 if ! [[ -f "$driver/LoRa.cpp" ]]; then
@@ -26,4 +30,4 @@ fi
     "$driver/LoRa.cpp" -o "$temp/lora_driver"
 "$temp/lora_driver"
 echo "LoRa driver polling and CRC tests passed"
-python3 tests/packaging/test_mext.py "$toolchain/patched/LoRa"
+python3 tests/packaging/test_mext.py "$toolchain/patched/LoRa" "$rf24"

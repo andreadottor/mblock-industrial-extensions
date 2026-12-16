@@ -7,8 +7,12 @@ e modalità **Caricamento (Upload)**. Scarica i file verificati
 quando disponibili. Se la release non contiene ancora gli asset, il
 manutentore può prepararli seguendo la [guida al Builder](mblock-extension-builder.md).
 
+Per il corso con il modulo a 2,4 GHz segui la
+[guida docente nRF24L01+](nrf24-teacher.md). L’installazione della relativa
+estensione usa il file `nrf24.mext` e la categoria **nRF24L01+**.
+
 1. Apri mBlock 5 desktop. In **Dispositivi** aggiungi **Arduino Uno**.
-2. Trascina i due file `.mext` nella finestra. Con l'Uno selezionato,
+2. Trascina i file `.mext` richiesti dalla lezione nella finestra. Con l'Uno selezionato,
    apri **Estensioni → Estensioni dispositivo**. Aggiungi Modbus RTU, LoRa
    o entrambi, secondo la lezione.
 3. Collega l'Uno via USB e seleziona la porta. Se c'è lo shield RS485,

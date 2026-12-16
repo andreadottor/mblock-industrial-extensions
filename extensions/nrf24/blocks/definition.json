@@ -1,0 +1,77 @@
+{
+  "id": "industrial_nrf24_p2p",
+  "version": "0.1.0",
+  "device": "Arduino Uno",
+  "platform": "mBlock PC",
+  "language": "ArduinoC",
+  "template": "Default Arduino",
+  "mode": "Upload",
+  "header": "\"src/IndustrialNrf24.h\"",
+  "category": {
+    "id": "industrial_nrf24_p2p_blocks",
+    "color": "#14756A",
+    "icon": "assets/category.svg"
+  },
+  "blocks": [
+    {
+      "id": "beginNrf24",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "GROUP",
+          "type": "Number",
+          "default": 1
+        }
+      ],
+      "code": "industrialNrf24.begin((/*{GROUP}*/));"
+    },
+    {
+      "id": "nrf24Ready",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "industrialNrf24.initialized()"
+    },
+    {
+      "id": "sendNrf24Text",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "TEXT",
+          "type": "String",
+          "default": "ciao"
+        }
+      ],
+      "code": "industrialNrf24.send((/*{TEXT}*/));"
+    },
+    {
+      "id": "nrf24Acknowledged",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "industrialNrf24.txSucceeded()"
+    },
+    {
+      "id": "updateNrf24",
+      "type": "Command",
+      "inputs": [],
+      "code": "industrialNrf24.update();"
+    },
+    {
+      "id": "newNrf24Message",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "industrialNrf24.hasNewMessage()"
+    },
+    {
+      "id": "lastNrf24Message",
+      "type": "String",
+      "inputs": [],
+      "code": "industrialNrf24.message()"
+    },
+    {
+      "id": "nrf24Error",
+      "type": "Number",
+      "inputs": [],
+      "code": "industrialNrf24.error()"
+    }
+  ]
+}

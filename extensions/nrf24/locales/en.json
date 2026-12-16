@@ -1,0 +1,15 @@
+{
+  "name": "nRF24L01+ for mBlock",
+  "description": "Send and receive 2.4 GHz text in Upload mode",
+  "category": "nRF24L01+",
+  "blocks": {
+    "beginNrf24": "start nRF24 group @GROUP",
+    "nrf24Ready": "nRF24 ready?",
+    "sendNrf24Text": "send nRF24 message @TEXT",
+    "nrf24Acknowledged": "last nRF24 send acknowledged?",
+    "updateNrf24": "check nRF24 reception",
+    "newNrf24Message": "new nRF24 message received?",
+    "lastNrf24Message": "last nRF24 message received",
+    "nrf24Error": "last nRF24 error code"
+  }
+}

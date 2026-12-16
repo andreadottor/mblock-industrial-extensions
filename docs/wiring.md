@@ -51,3 +51,9 @@ Lascia DIO0 scollegato (valore predefinito −1). Collega l'antenna corretta
 prima di alimentare un nodo che trasmette. Verifica che il modulo, la
 sorgente, il guadagno d'antenna e il tempo in trasmissione rispettino le
 condizioni indicate nella [guida LoRa](lora.md).
+
+## nRF24L01+ PA+LNA
+
+Usa lo [schema nella guida docente](nrf24-teacher.md#preparazione-dei-banchi)
+per il modulo a 2,4 GHz. D9 e D10 sono riservati alla radio. Con lo shield
+RS485 in AUTO si usano D0/D1 per Modbus e D11–D13 per il bus SPI della radio.

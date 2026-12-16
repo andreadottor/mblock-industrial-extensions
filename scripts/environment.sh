@@ -8,3 +8,5 @@ export ARDUINO_BUILD_CACHE_PATH="$toolchain/cache"
 cli="$toolchain/bin/arduino-cli"
 avr_version=1.8.6
 lora_version=0.8.0
+rf24_version=1.4.11
+rf24="$ARDUINO_DIRECTORIES_USER/libraries/RF24"

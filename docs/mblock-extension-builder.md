@@ -1,4 +1,4 @@
-# Build and export the two device extensions
+# Build and export the device extensions
 
 The target is the existing **Arduino Uno** device in **mBlock 5 desktop, Upload
 mode**. These are independent Device Extensions. The JSON files are project
@@ -26,7 +26,8 @@ driver sources under distinctive filenames and their upstream MIT license.
    **ArduinoC** in **Transcode settings**. Use **Device Extension** throughout.
 3. Enter the ID, version and English name from the worksheet. Enter the
    corresponding one-line description: “Read Modbus RTU registers over
-   RS485 in Upload mode” or “Send and receive LoRa text in Upload mode”.
+   RS485 in Upload mode” “Send and receive LoRa text in Upload mode”, or “Send and receive
+   2.4 GHz text in Upload mode”.
 4. Upload all the files *inside* the bundle's `src/` via **Add source file**
    (default template) or **Transcode settings → Source file** (Universal).
    Check each appears as `src/<filename>`. SPI is the Arduino core library.
@@ -50,11 +51,30 @@ driver sources under distinctive filenames and their upstream MIT license.
    labels from the worksheet, and keep the same parameter references and
    order. English is the source language. Save and preview both languages.
 9. In **My Extension**, use **Download** and **Download now**. Save the original
-   exports as `modbus-rtu.mext` and `lora.mext`. The external filename can change
-   while the stable ID stays embedded. Repeat for the second bundle. Public
+   exports under their bundle names with the `.mext` suffix. The external
+   filename can change while the stable ID stays embedded. Public
    publication is outside the private export workflow.
 
-## Client acceptance
+## nRF24 export
+
+Use `dist/nrf24-builder.tar.gz` for the official export. Upload all the files
+from its `src/` directory, including the four prefixed RF24 files. Keep
+`LICENSE-RF24` with the source distribution. The expected extension ID is
+`industrial_nrf24_p2p` and the official export filename is `nrf24.mext`.
+
+`scripts/package.sh` also writes `dist/nrf24.mext` as a local desktop test
+candidate. Drag it into mBlock desktop to attempt the same checks before
+official export. Record the client and Arduino Uno extension versions,
+import, block shapes and labels in both languages, generated code, compile,
+upload and project reopen. Check both a literal and a joined string in the
+send block and use the [classroom bench checks](nrf24-teacher.md#collaudo-prima-della-lezione)
+for the radio-only and Modbus + radio projects. Compare code with
+`.toolchain/build/fixtures/builder_nrf24/` and
+`.toolchain/build/fixtures/builder_modbus_nrf24/`. Save the three classroom
+projects through mBlock desktop. Keep the candidate in test artifacts until
+the official export and client checks are available.
+
+## Modbus and LoRa client acceptance
 
 1. Drag both official exports into the desktop client and select **Devices →
    Arduino Uno → Extensions → Device Extensions**. Add both categories to the

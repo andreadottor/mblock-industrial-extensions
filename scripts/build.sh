@@ -2,7 +2,7 @@
 set -euo pipefail
 source "$(dirname "$0")/environment.sh"
 driver="$toolchain/patched/LoRa"
-if ! [[ -x "$cli" && -f "$driver/src/LoRa.cpp" ]]; then
+if ! [[ -x "$cli" && -f "$driver/src/LoRa.cpp" && -f "$rf24/RF24.cpp" ]]; then
     echo "Run scripts/setup.sh first." >&2
     exit 1
 fi
@@ -11,7 +11,7 @@ export LC_ALL=C
 build="$root/.toolchain/build"
 report="$root/dist/memory.md"
 mkdir -p "$build" "$(dirname "$report")"
-python3 "$root/scripts/builder.py" fixtures "$build/fixtures" "$driver"
+python3 "$root/scripts/builder.py" fixtures "$build/fixtures" "$driver" "$rf24"
 {
     printf '# Arduino Uno R3 memory report\n\n'
     printf '| Sketch | Flash (B / 32256) | Static SRAM (B / 2048) | SRAM remaining (B) | Warnings |\n'
@@ -23,7 +23,8 @@ while IFS= read -r -d '' sketch; do
     echo "Compiling $name"
     args=()
     if [[ "$sketch" == "$root"/examples/* ]]; then
-        args=(--library "$root/extensions/modbus-rtu" --library "$root/extensions/lora" --library "$driver")
+        args=(--library "$root/extensions/modbus-rtu" --library "$root/extensions/lora" --library "$driver"
+              --library "$root/extensions/nrf24" --library "$rf24")
     fi
     log="$build/$name.log"
     "$cli" compile --clean --fqbn arduino:avr:uno --warnings all "${args[@]}" \

@@ -8,6 +8,11 @@
 - [LoRa nightly (.mext)](https://github.com/andreadottor/mblock-industrial-extensions/releases/download/nightly/lora.mext)
 - [Latest stable release, when available](https://github.com/andreadottor/mblock-industrial-extensions/releases/latest)
 
+For the nRF24L01+ course, start with the [Italian teacher guide](docs/nrf24-teacher.md).
+The [Builder procedure](docs/mblock-extension-builder.md#nrf24-export) explains
+how to prepare the official extension. The local build also produces an
+offline desktop candidate for testing.
+
 In **mBlock 5 desktop**, add **Arduino Uno** under **Devices**, drag the downloaded
 `.mext` files into the window, and add them under **Extensions → Device Extensions**.
 Select **Upload** mode to use the blocks. [Installation guide in Italian](docs/installation.md)
@@ -16,7 +21,7 @@ Nightly builds pass automated tests, Arduino Uno compilation and MEXT structural
 checks. Desktop compatibility and hardware acceptance require separate testing.
 Versioned releases stay in draft until acceptance is confirmed.
 
-Two independent open-source device extensions for **Arduino Uno R3** in
+Three independent open-source device extensions for **Arduino Uno R3** in
 **mBlock 5 desktop Upload mode**. Students program the application with
 visual blocks. The Arduino C++ libraries implement hardware communication.
 
@@ -24,6 +29,7 @@ visual blocks. The Arduino C++ libraries implement hardware communication.
 |---|---:|---|
 | Modbus RTU for mBlock | 11 | DFR0259 in AUTO, SEN0604, or another 8N1 Modbus RTU device with FC03/FC04 |
 | LoRa for mBlock | 17 | Dragino 868 MHz LoRa Shield or a level-shifted SX1276/RFM95 breakout, point-to-point |
+| nRF24L01+ for mBlock | 8 | Two nRF24L01+ PA+LNA modules at 2.4 GHz, point-to-point |
 
 ## Start here
 
@@ -50,15 +56,16 @@ bash scripts/package.sh
 ```
 
 The Paseo **package** script also runs `scripts/package.sh`. The command writes
-deterministic desktop candidates `dist/modbus-rtu.mext` and `dist/lora.mext`,
-plus two Builder source bundles. The build writes `dist/memory.md`.
-CI supplies the candidates as test artifacts and publishes them in the Nightly Build
+deterministic desktop candidates `dist/modbus-rtu.mext`, `dist/lora.mext`
+and `dist/nrf24.mext`, plus three Builder source bundles. The build writes `dist/memory.md`.
+CI supplies the three candidates as test artifacts and publishes the Modbus and LoRa candidates in the Nightly Build
 pre-release on successful builds of `main`. See the [format analysis](docs/mext-format.md)
 and [three-block probe](docs/prototype/README.md) for reproduction and validation.
 
-Desktop import, mBlock-generated Arduino code and physical acceptance are
-pending. The [maintainer guide](docs/mblock-extension-builder.md) covers the
+Desktop import, mBlock-generated Arduino code and the physical radio tests are
+pending. The teacher reports successful Modbus operation. The [maintainer guide](docs/mblock-extension-builder.md) covers the
 official export fallback and the release process.
 
 The original code is [MIT licensed](LICENSE). The staged LoRa driver includes
-its upstream MIT notice. See [sources and specifications](docs/sources.md).
+its upstream MIT notice. The nRF24 bundle includes RF24 under GPL-2.0.
+See [sources and specifications](docs/sources.md).

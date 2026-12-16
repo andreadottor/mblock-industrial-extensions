@@ -10,7 +10,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXTENSIONS = ("modbus-rtu", "lora")
+EXTENSIONS = ("modbus-rtu", "lora", "nrf24")
+RF24_FILES = ("RF24.cpp", "RF24.h", "RF24_config.h", "nRF24L01.h")
 PLACEHOLDER = re.compile(r"/\*\{([A-Z][A-Z0-9]*)\}\*/")
 LABEL_ARGUMENT = re.compile(r" @([A-Z][A-Z0-9]*)\b")
 
@@ -49,7 +50,7 @@ def read_extension(directory):
     return definition, locales
 
 
-def stage_sources(directory, target, driver):
+def stage_sources(directory, target, driver, rf24=None):
     target.mkdir(parents=True, exist_ok=True)
     for source in (directory / "src").iterdir():
         shutil.copyfile(source, target / source.name)
@@ -60,6 +61,19 @@ def stage_sources(directory, target, driver):
         shutil.copyfile(driver / "src/LoRa.h", target / "IndustrialLoRaDriver.h")
         source = (driver / "src/LoRa.cpp").read_text()
         (target / "IndustrialLoRaDriver.cpp").write_text(source.replace("<LoRa.h>", '"IndustrialLoRaDriver.h"'))
+
+    if directory.name == "nrf24":
+        require(rf24 is not None, "A pinned RF24 source directory is required")
+        names = {name: f"IndustrialNrf24_{name}" for name in RF24_FILES}
+        wrapper = target / "IndustrialNrf24.h"
+        wrapper.write_text(wrapper.read_text().replace("<RF24.h>", f'"{names["RF24.h"]}"'))
+        for filename in RF24_FILES:
+            source = (rf24 / filename).read_text(encoding="utf-8")
+            for upstream, staged in names.items():
+                source = source.replace(f'#include "{upstream}"', f'#include "{staged}"')
+            # These conditional headers belong to platforms outside the Uno target.
+            source = re.sub(r'#include "(utility/[^"]+)"', r'#include <\1>', source)
+            (target / names[filename]).write_text(source, encoding="utf-8")
 
 
 def worksheet(definition, locales):
@@ -110,6 +124,8 @@ def render_fixture(definitions, destination):
                  "    }"]
     if any(definition["id"] == "industrial_lora_p2p" for definition in definitions):
         body += ['    industrialLoRa.send(String("packet ") + String(numericResult));']
+    if any(definition["id"] == "industrial_nrf24_p2p" for definition in definitions):
+        body += ['    industrialNrf24.send(String("packet ") + String(numericResult));']
     body += ["}", ""]
     (destination / f"{destination.name}.ino").write_text("\n".join(includes + [""] + body))
 
@@ -121,11 +137,11 @@ def main():
     if mode == "check":
         print(f"Builder definitions validated ({sum(len(item[0]['blocks']) for item in parsed)} blocks, en/it)")
         return
-    target, driver = map(Path, sys.argv[2:])
+    target, driver, rf24 = map(Path, sys.argv[2:])
     if mode == "package":
         for path, (definition, locales) in zip(paths, parsed):
             bundle = target / path.name
-            stage_sources(path, bundle / "src", driver)
+            stage_sources(path, bundle / "src", driver, rf24)
             for name in ("blocks", "locales", "assets"):
                 shutil.copytree(path / name, bundle / name, dirs_exist_ok=True)
             (bundle / "BLOCKS.md").write_text(worksheet(definition, locales), encoding="utf-8")
@@ -134,16 +150,22 @@ def main():
             shutil.copytree(ROOT / "docs/prototype", bundle / "prototype", dirs_exist_ok=True)
             if path.name == "lora":
                 shutil.copyfile(driver / "LICENSE", bundle / "LICENSE-LoRa")
+            if path.name == "nrf24":
+                shutil.copyfile(rf24 / "LICENSE", bundle / "LICENSE-RF24")
     elif mode == "fixtures":
         prototype = target / "builder_probe"
         probe_path = ROOT / "docs/prototype"
         probe_definition, _ = read_extension(probe_path)
         stage_sources(probe_path, prototype / "src", driver)
         render_fixture([probe_definition], prototype)
-        for name, indices in (("builder_modbus", (0,)), ("builder_lora", (1,)), ("builder_combined", (0, 1))):
+        fixtures = {
+            "builder_modbus": (0,), "builder_lora": (1,), "builder_combined": (0, 1),
+            "builder_nrf24": (2,), "builder_modbus_nrf24": (0, 2),
+        }
+        for name, indices in fixtures.items():
             directory = target / name
             for index in indices:
-                stage_sources(paths[index], directory / "src", driver)
+                stage_sources(paths[index], directory / "src", driver, rf24)
             render_fixture([parsed[index][0] for index in indices], directory)
     else:
         raise ValueError(f"Unknown mode {mode}")
