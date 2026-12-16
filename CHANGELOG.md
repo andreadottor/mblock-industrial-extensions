@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Added the point-to-point nRF24L01+ extension for Arduino Uno, with eight
+  bilingual blocks, an Italian teacher guide and radio and Modbus examples.
+- Included the nRF24 candidate in versioned release drafts and added checks for
+  the official export to the release preparation workflow.
+
 ## 0.1.0
 
 - Added bounded Modbus RTU FC03/FC04 reads over the Uno hardware UART.

@@ -103,12 +103,13 @@ compilation in the release notes. Keep the two original files under their
 release names. On subsequent exports edit the existing private entries by
 their stable ID and increment their versions.
 
-Push a version tag (`vX.Y.Z`) that matches both extension definitions. After
+Push a version tag (`vX.Y.Z`) that matches all extension definitions. After
 verification, CI creates a GitHub Release draft with generated notes, MEXT
 candidates, checksums and the Arduino memory report. In the draft, replace the
-two MEXT candidates with the verified `modbus-rtu.mext` and `lora.mext` exports.
+MEXT candidates with the verified `modbus-rtu.mext`, `lora.mext` and `nrf24.mext` exports.
 Run **Prepare MEXT release** from Actions for the same tag. It checks the ZIPs and
-extension identities, refreshes `SHA256SUMS` and attaches `installation.md`.
+extension identities, refreshes `SHA256SUMS` and attaches the installation
+and nRF24 teacher guides.
 Record the desktop and hardware results in the draft before publishing.
 
 The [format analysis](mext-format.md) documents the offline candidates and

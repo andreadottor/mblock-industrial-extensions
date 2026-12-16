@@ -7,7 +7,7 @@ on:
         description: Existing version tag with a draft release
         required: true
       desktop_verified:
-        description: Both attached files are official exports and passed desktop acceptance
+        description: All attached MEXT files are official exports and passed desktop acceptance
         type: boolean
         required: true
 
@@ -45,14 +45,25 @@ jobs:
             exit 1
           fi
           assets=$(mktemp -d)
-          gh release download "$RELEASE_TAG" --dir "$assets" --pattern modbus-rtu.mext --pattern lora.mext
-          python3 - "$assets" <<'PY'
+          extensions=(modbus-rtu lora)
+          docs=(docs/installation.md)
+          if [[ -f extensions/nrf24/blocks/definition.json ]]; then
+            extensions+=(nrf24)
+            docs+=(docs/nrf24-teacher.md)
+          fi
+          files=()
+          for extension in "${extensions[@]}"; do
+            file="$extension.mext"
+            gh release download "$RELEASE_TAG" --dir "$assets" --pattern "$file"
+            files+=("$file")
+          done
+          python3 - "$assets" "${extensions[@]}" <<'PY'
           import json
           import sys
           from pathlib import Path
           from zipfile import ZipFile
 
-          for name in ("modbus-rtu", "lora"):
+          for name in sys.argv[2:]:
               definition = json.loads(Path(f"extensions/{name}/blocks/definition.json").read_bytes())
               with ZipFile(Path(sys.argv[1]) / f"{name}.mext") as archive:
                   manifest = json.loads(archive.read("manifest.json"))
@@ -67,5 +78,5 @@ jobs:
                       raise SystemExit(f"Unexpected MEXT structure or identity: {name}")
           PY
           gh release download "$RELEASE_TAG" --dir "$assets" --pattern memory.md
-          (cd "$assets" && sha256sum modbus-rtu.mext lora.mext memory.md > SHA256SUMS)
-          gh release upload "$RELEASE_TAG" "$assets/SHA256SUMS" docs/installation.md --clobber
+          (cd "$assets" && sha256sum "${files[@]}" memory.md > SHA256SUMS)
+          gh release upload "$RELEASE_TAG" "$assets/SHA256SUMS" "${docs[@]}" --clobber

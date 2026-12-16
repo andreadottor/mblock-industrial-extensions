@@ -44,6 +44,7 @@ jobs:
           python3 scripts/mext.py check dist .toolchain/patched/LoRa .toolchain/user/libraries/RF24
           cd dist
           sha256sum modbus-rtu.mext lora.mext memory.md > SHA256SUMS
+          sha256sum nrf24.mext > SHA256SUMS.nrf24
           echo "built_at=$(date -u +'%Y-%m-%d %H:%M:%S UTC')" >> "$GITHUB_OUTPUT"
       - name: Check extension versions against the release tag
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -54,7 +55,7 @@ jobs:
             echo "Expected a release tag in the form vX.Y.Z."
             exit 1
           fi
-          for extension in modbus-rtu lora; do
+          for extension in modbus-rtu lora nrf24; do
             version=$(jq -er .version "extensions/$extension/blocks/definition.json")
             if [[ "v$version" != "$RELEASE_TAG" ]]; then
               echo "$extension declares $version, but the release tag is $RELEASE_TAG."
@@ -74,7 +75,9 @@ jobs:
         with:
           name: nrf24-candidate-for-desktop-testing
           if-no-files-found: error
-          path: dist/nrf24.mext
+          path: |
+            dist/nrf24.mext
+            dist/SHA256SUMS.nrf24
 
   release:
     needs: verify
@@ -91,9 +94,19 @@ jobs:
         with:
           name: mext-candidates-for-desktop-testing
           path: release-assets
+      - uses: actions/download-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: nrf24-candidate-for-desktop-testing
+          path: release-assets
       - name: Verify release assets
         working-directory: release-assets
-        run: sha256sum --check SHA256SUMS
+        run: |
+          sha256sum --check SHA256SUMS
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            sha256sum --check SHA256SUMS.nrf24
+            cat SHA256SUMS.nrf24 >> SHA256SUMS
+          fi
       - name: Publish nightly or prepare versioned draft
         env:
           GH_TOKEN: ${{ github.token }}
@@ -127,6 +140,7 @@ jobs:
                 --prerelease --latest=false --notes-file "$notes"
             fi
           else
+            assets+=(release-assets/nrf24.mext)
             # Verify the tag still resolves to this build, including annotated tags.
             remote_tag=$(git ls-remote --exit-code origin "$GITHUB_REF" "$GITHUB_REF^{}")
             if ! grep -Fxq -e "$commit"$'\t'"$GITHUB_REF" -e "$commit"$'\t'"$GITHUB_REF^{}" <<< "$remote_tag"; then
