@@ -1,5 +1,8 @@
 # Guida per studenti e insegnanti
 
+Per le attività radio con il kit nRF24L01+ a 2,4 GHz, vedi la
+[guida docente nRF24L01+](nrf24-teacher.md).
+
 ## Dal filo alla misura
 
 **RS485** descrive come viaggiano i segnali elettrici su una coppia di

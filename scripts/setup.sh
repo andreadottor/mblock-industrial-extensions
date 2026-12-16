@@ -22,12 +22,12 @@ if ! [[ -x "$cli" ]] || ! "$cli" version | grep -q "Version: $version "; then
 fi
 core="$ARDUINO_DIRECTORIES_DATA/packages/arduino/hardware/avr/$avr_version"
 library="$ARDUINO_DIRECTORIES_USER/libraries/LoRa/library.properties"
-if ! [[ -f "$core/platform.txt" ]] || ! [[ -f "$library" ]] || ! grep -Fxq "version=$lora_version" "$library"; then
+if ! [[ -f "$core/platform.txt" ]] || ! grep -Fxsq "version=$lora_version" "$library" ||
+    ! grep -Fxsq "version=$rf24_version" "$rf24/library.properties"; then
     "$cli" core update-index
     [[ -f "$core/platform.txt" ]] || "$cli" core install "arduino:avr@$avr_version"
-    if ! [[ -f "$library" ]] || ! grep -Fxq "version=$lora_version" "$library"; then
-        "$cli" lib install "LoRa@$lora_version"
-    fi
+    grep -Fxsq "version=$lora_version" "$library" || "$cli" lib install "LoRa@$lora_version"
+    grep -Fxsq "version=$rf24_version" "$rf24/library.properties" || "$cli" lib install "RF24@$rf24_version"
 fi
 "$cli" version
 "$cli" core list

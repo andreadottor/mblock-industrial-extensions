@@ -1,7 +1,7 @@
 # Verification record
 
 Measured on Linux x86_64 with Arduino CLI 1.3.1, Arduino AVR core 1.8.6,
-and patched arduino-LoRa 0.8.0. All rows use `arduino:avr:uno` and clean
+patched arduino-LoRa 0.8.0 and RF24 1.4.11. All rows use `arduino:avr:uno` and clean
 builds. Flash excludes the stock bootloader reservation. Available SRAM
 includes the stack, heap and any application changes. It is an upper
 bound, rather than a runtime high-water measurement.
@@ -11,6 +11,8 @@ bound, rather than a runtime high-water measurement.
 | builder_combined | 9958 | 433 | 1615 | 4 |
 | builder_lora | 7290 | 215 | 1833 | 4 |
 | builder_modbus | 3682 | 229 | 1819 | 4 |
+| builder_modbus_nrf24 | 7868 | 322 | 1726 | 4 |
+| builder_nrf24 | 4726 | 104 | 1944 | 4 |
 | builder_probe | 860 | 11 | 2037 | 4 |
 | 01-soil-sensor | 4164 | 231 | 1817 | 4 |
 | 02-multiple-sensors | 4402 | 261 | 1787 | 4 |
@@ -18,9 +20,12 @@ bound, rather than a runtime high-water measurement.
 | 04-lora-receiver | 6550 | 380 | 1668 | 4 |
 | central_soil | 6586 | 388 | 1660 | 4 |
 | remote_soil | 10446 | 421 | 1627 | 4 |
+| nrf24_receiver | 4820 | 267 | 1781 | 4 |
+| nrf24_sender | 3856 | 94 | 1954 | 4 |
+| nrf24_soil | 8582 | 310 | 1738 | 4 |
 
 Each row's four warnings are the AVR core's unused `tag` parameters in
-`cores/arduino/new.cpp`. No project or LoRa driver warnings were emitted.
+`cores/arduino/new.cpp`. No project or radio driver warnings were emitted.
 The combined all-block fixture leaves 1,615 B and the remote example
 leaves 1,627 B of SRAM before stack and heap, with over 21 KiB of remaining
 sketch Flash. This is ample static headroom for the demonstrated small
@@ -42,17 +47,20 @@ program before setting a classroom runtime limit.
 | Patched upstream CRC and continuous RX, disconnected radio and TX completion IRQ flag | `receivePollingRequiresCrcAndKeepsContinuousMode`, `txCompletionRequiresLiveRadioAndClearsFlag` |
 | An empty frame leaves continuous RX active and the next valid packet is received | `emptyFrameKeepsContinuousReception` |
 | A send discards unread RX before reusing the FIFO and preserves the last cached message | `sendDiscardsUnreadFrameBeforeReusingFifo` |
+| nRF24 initialization, grouping, payload bounds, ACK failure, RX freshness and recovery | `tests/nrf24/nrf24_test.cpp` with an RF24 fake |
 
-`scripts/test.sh` uses UBSan for the native tests, checks all 28 block
+`scripts/test.sh` uses UBSan for the native tests, checks all 36 block
 definitions against both locales, and runs an SPI register fake against
 the wrapper and actual patched driver. It also checks the generated MEXT
 runtime, member allowlist, source and license bytes, and reproducibility.
-`scripts/build.sh` compiles four local fixtures and all six lesson sketches.
+`scripts/build.sh` compiles six local fixtures and all nine lesson sketches.
 `scripts/package.sh` produces the offline MEXT candidates and the manual
 Builder bundles. See the [format analysis](mext-format.md) for client checks.
-GitHub Actions syntax was checked with actionlint 1.7.7.
+The local actionlint 1.7.7 check skipped its unsupported diagnostic for
+the pre-existing `concurrency.queue` setting. [GitHub documents the setting](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
 
-No mBlock desktop import, export, transcode comparison or upload has
-been performed. Physical RS485 and radio behavior, shield coexistence,
-electrical conditions, emitted signal and runtime memory remain in the
-[bench checklist](hardware-test-plan.md).
+The teacher reports successful Modbus operation. No desktop import, export,
+transcode comparison or upload was performed for nRF24. Physical radio
+behavior, shield coexistence and electrical conditions remain in the
+[nRF24 bench checklist](nrf24-teacher.md#collaudo-prima-della-lezione) and
+[LoRa bench checklist](hardware-test-plan.md).

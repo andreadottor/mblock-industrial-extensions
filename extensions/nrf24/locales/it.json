@@ -1,0 +1,15 @@
+{
+  "name": "nRF24L01+ per mBlock",
+  "description": "Invia e ricevi testo a 2,4 GHz in modalità Carica",
+  "category": "nRF24L01+",
+  "blocks": {
+    "beginNrf24": "avvia nRF24 nel gruppo @GROUP",
+    "nrf24Ready": "nRF24 pronto?",
+    "sendNrf24Text": "invia messaggio nRF24 @TEXT",
+    "nrf24Acknowledged": "ultimo invio nRF24 confermato?",
+    "updateNrf24": "controlla ricezione nRF24",
+    "newNrf24Message": "nuovo messaggio nRF24 ricevuto?",
+    "lastNrf24Message": "ultimo messaggio nRF24 ricevuto",
+    "nrf24Error": "codice ultimo errore nRF24"
+  }
+}

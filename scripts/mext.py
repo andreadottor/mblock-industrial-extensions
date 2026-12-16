@@ -19,7 +19,7 @@ def encode_json(value):
     return json.dumps(value, ensure_ascii=True, indent=2, allow_nan=False) + "\n"
 
 
-def make_members(directory, driver):
+def make_members(directory, driver, rf24=None):
     definition, locales = read_extension(directory)
     extension_id = definition["id"]
     category = definition["category"]
@@ -36,7 +36,7 @@ def make_members(directory, driver):
 
     with tempfile.TemporaryDirectory() as temp:
         target = Path(temp)
-        stage_sources(directory, target, driver)
+        stage_sources(directory, target, driver, rf24)
         sources = {}
         for path in sorted(target.iterdir()):
             require(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*\.(h|cpp)", path.name),
@@ -145,6 +145,8 @@ def make_members(directory, driver):
     }
     if directory.name == "lora":
         members["LICENSE-LoRa"] = (driver / "LICENSE").read_bytes()
+    if directory.name == "nrf24":
+        members["LICENSE-RF24"] = (rf24 / "LICENSE").read_bytes()
     return members
 
 
@@ -172,15 +174,16 @@ def main():
     parser.add_argument("mode", choices=("build", "check", "probe"))
     parser.add_argument("output", type=Path)
     parser.add_argument("driver", type=Path, nargs="?")
+    parser.add_argument("rf24", type=Path, nargs="?")
     args = parser.parse_args()
-    if args.mode != "probe" and args.driver is None:
-        parser.error("build and check require the staged LoRa driver directory")
+    if args.mode != "probe" and (args.driver is None or args.rf24 is None):
+        parser.error("build and check require the staged LoRa and RF24 driver directories")
     projects = {"industrial-probe": ROOT / "docs/prototype"} if args.mode == "probe" else {
         name: ROOT / "extensions" / name for name in EXTENSIONS
     }
 
     try:
-        packages = {name: make_members(project, args.driver) for name, project in projects.items()}
+        packages = {name: make_members(project, args.driver, args.rf24) for name, project in projects.items()}
         ids = [json.loads(members["manifest.json"])["id"] for members in packages.values()]
         require(len(ids) == len(set(ids)), "Duplicate MEXT extension IDs")
         if args.mode != "check":

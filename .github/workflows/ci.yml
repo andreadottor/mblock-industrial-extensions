@@ -36,11 +36,12 @@ jobs:
           path: |
             dist/modbus-rtu-builder.tar.gz
             dist/lora-builder.tar.gz
+            dist/nrf24-builder.tar.gz
             dist/memory.md
       - name: Verify MEXT candidates and record checksums
         id: checksums
         run: |
-          python3 scripts/mext.py check dist .toolchain/patched/LoRa
+          python3 scripts/mext.py check dist .toolchain/patched/LoRa .toolchain/user/libraries/RF24
           cd dist
           sha256sum modbus-rtu.mext lora.mext memory.md > SHA256SUMS
           echo "built_at=$(date -u +'%Y-%m-%d %H:%M:%S UTC')" >> "$GITHUB_OUTPUT"
@@ -69,6 +70,11 @@ jobs:
             dist/lora.mext
             dist/SHA256SUMS
             dist/memory.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nrf24-candidate-for-desktop-testing
+          if-no-files-found: error
+          path: dist/nrf24.mext
 
   release:
     needs: verify

@@ -14,9 +14,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import mext
 
 DRIVER = Path(sys.argv.pop(1))
+RF24 = Path(sys.argv.pop(1))
 PROJECTS = {
     "modbus-rtu": (ROOT / "extensions/modbus-rtu", "industrial_modbus_rtu", 11),
     "lora": (ROOT / "extensions/lora", "industrial_lora_p2p", 17),
+    "nrf24": (ROOT / "extensions/nrf24", "industrial_nrf24_p2p", 8),
     "industrial-probe": (ROOT / "docs/prototype", "industrial_probe_scratch", 3),
 }
 
@@ -29,7 +31,7 @@ class PackagingTests(unittest.TestCase):
         cls.output = Path(temp.name)
         for mode in ("build", "check", "probe"):
             subprocess.run(
-                [sys.executable, mext.__file__, mode, str(cls.output), str(DRIVER)],
+                [sys.executable, mext.__file__, mode, str(cls.output), str(DRIVER), str(RF24)],
                 check=True,
             )
 
@@ -110,6 +112,19 @@ class PackagingTests(unittest.TestCase):
                         b"<LoRa.h>", b'"IndustrialLoRaDriver.h"'
                     )
                     licenses["LICENSE-LoRa"] = (DRIVER / "LICENSE").read_bytes()
+                if name == "nrf24":
+                    expected["src/IndustrialNrf24.h"] = expected["src/IndustrialNrf24.h"].replace(
+                        b"<RF24.h>", b'"IndustrialNrf24_RF24.h"'
+                    )
+                    for path in ("RF24.cpp", "RF24.h", "RF24_config.h", "nRF24L01.h"):
+                        content = re.sub(
+                            rb'#include "((?:RF24|RF24_config|nRF24L01)\.h)"',
+                            rb'#include "IndustrialNrf24_\1"', (RF24 / path).read_bytes(),
+                        )
+                        expected[f"src/IndustrialNrf24_{path}"] = re.sub(
+                            rb'#include "(utility/[^"]+)"', rb'#include <\1>', content
+                        )
+                    licenses["LICENSE-RF24"] = (RF24 / "LICENSE").read_bytes()
                 members = {
                     "index.js", "manifest.json", "imgs/category.svg", "res/category.svg",
                     "i18n/en.json", "i18n/it.json", *expected, *licenses,
@@ -132,7 +147,7 @@ class PackagingTests(unittest.TestCase):
     def test_rebuild_is_byte_identical(self):
         before = {name: (self.output / f"{name}.mext").read_bytes() for name in PROJECTS}
         for mode in ("build", "probe"):
-            subprocess.run([sys.executable, mext.__file__, mode, str(self.output), str(DRIVER)], check=True)
+            subprocess.run([sys.executable, mext.__file__, mode, str(self.output), str(DRIVER), str(RF24)], check=True)
         for name, content in before.items():
             self.assertEqual((self.output / f"{name}.mext").read_bytes(), content)
 
