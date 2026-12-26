@@ -19,6 +19,7 @@ PROJECTS = {
     "modbus-rtu": (ROOT / "extensions/modbus-rtu", "industrial_modbus_rtu", 11),
     "lora": (ROOT / "extensions/lora", "industrial_lora_p2p", 17),
     "nrf24": (ROOT / "extensions/nrf24", "industrial_nrf24_p2p", 8),
+    "oled": (ROOT / "extensions/oled", "industrial_oled_sh1106", 17),
     "industrial-probe": (ROOT / "docs/prototype", "industrial_probe_scratch", 3),
 }
 

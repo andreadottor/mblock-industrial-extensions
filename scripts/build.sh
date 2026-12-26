@@ -24,7 +24,8 @@ while IFS= read -r -d '' sketch; do
     args=()
     if [[ "$sketch" == "$root"/examples/* ]]; then
         args=(--library "$root/extensions/modbus-rtu" --library "$root/extensions/lora" --library "$driver"
-              --library "$root/extensions/nrf24" --library "$rf24")
+              --library "$root/extensions/nrf24" --library "$rf24"
+              --library "$root/extensions/oled")
     fi
     log="$build/$name.log"
     "$cli" compile --clean --fqbn arduino:avr:uno --warnings all "${args[@]}" \

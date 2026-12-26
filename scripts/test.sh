@@ -17,6 +17,10 @@ echo "LoRa native tests passed"
     tests/nrf24/nrf24_test.cpp extensions/nrf24/src/IndustrialNrf24.cpp -o "$temp/nrf24"
 "$temp/nrf24"
 echo "nRF24 native tests passed"
+"${CXX:-g++}" -I tests/oled "${flags[@]}" -I extensions/oled/src \
+    tests/oled/oled_test.cpp extensions/oled/src/IndustrialOled.cpp -o "$temp/oled"
+"$temp/oled"
+echo "OLED native tests passed"
 python3 scripts/builder.py check
 driver="$toolchain/patched/LoRa/src"
 if ! [[ -f "$driver/LoRa.cpp" ]]; then

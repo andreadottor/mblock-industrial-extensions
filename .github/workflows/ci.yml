@@ -37,6 +37,7 @@ jobs:
             dist/modbus-rtu-builder.tar.gz
             dist/lora-builder.tar.gz
             dist/nrf24-builder.tar.gz
+            dist/oled-builder.tar.gz
             dist/memory.md
       - name: Verify MEXT candidates and record checksums
         id: checksums
@@ -45,6 +46,7 @@ jobs:
           cd dist
           sha256sum modbus-rtu.mext lora.mext memory.md > SHA256SUMS
           sha256sum nrf24.mext > SHA256SUMS.nrf24
+          sha256sum oled.mext > SHA256SUMS.oled
           echo "built_at=$(date -u +'%Y-%m-%d %H:%M:%S UTC')" >> "$GITHUB_OUTPUT"
       - name: Check extension versions against the release tag
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -55,7 +57,7 @@ jobs:
             echo "Expected a release tag in the form vX.Y.Z."
             exit 1
           fi
-          for extension in modbus-rtu lora nrf24; do
+          for extension in modbus-rtu lora nrf24 oled; do
             version=$(jq -er .version "extensions/$extension/blocks/definition.json")
             if [[ "v$version" != "$RELEASE_TAG" ]]; then
               echo "$extension declares $version, but the release tag is $RELEASE_TAG."
@@ -78,6 +80,13 @@ jobs:
           path: |
             dist/nrf24.mext
             dist/SHA256SUMS.nrf24
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oled-candidate-for-desktop-testing
+          if-no-files-found: error
+          path: |
+            dist/oled.mext
+            dist/SHA256SUMS.oled
 
   release:
     needs: verify

@@ -4,8 +4,8 @@ Each device extension exposes one namespaced-by-prefix global instance and
 calls it directly from its Upload blocks. There is one hardware UART
 controller and one SPI radio per Uno. The libraries have no shared globals.
 The Modbus transport owns `Serial`. The radio polls IRQ flags over hardware SPI.
-The only interrupts used by the extensions come from Arduino's UART and timer
-core. Lessons own the calculations, parsing, thresholds and transmission
+The OLED uses the Arduino AVR Wire library and its TWI interrupt on A4/A5.
+Lessons own the calculations, parsing, thresholds and transmission
 schedule. The same source compiles as an Arduino library and as a set of
 sketch-local Builder source files.
 
@@ -38,6 +38,11 @@ sketch-local Builder source files.
   The String reporter creates a bounded Arduino String at the mBlock
   language boundary. Joins and user variables can allocate additional memory.
 
+- The SH1106 driver uses the pinned core's Wire library and one 128-byte
+  drawing page. The font resides in Flash. The lesson repeats drawing for
+  each of eight pages using a single snapshot of application data. See the
+  [OLED contract](oled.md) for the page lifecycle and I²C transactions.
+
 ## Reproducible verification
 
 Linux x86_64 or aarch64, Bash, GNU core tools, curl, a native C++ compiler with
@@ -63,7 +68,7 @@ local CLI version. The committed `paseo.json` uses the documented
 hook is required. Existing checkouts can run setup directly. New worktrees
 based on a commit containing the configuration run setup at creation.
 
-CI runs the same commands and uploads the two Builder input bundles and the
+CI runs the same commands and uploads the four Builder input bundles and the
 memory report. Local fixtures compile the substituted commands/reporters,
 including repeated blocks and String input expressions, with the exact staged
 source layout. Native tests use timed fake UART input and a fake radio at

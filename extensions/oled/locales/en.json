@@ -1,0 +1,24 @@
+{
+  "name": "OLED SH1106 for mBlock",
+  "description": "Draw text, symbols and charts on a 128×64 I2C OLED in Upload mode",
+  "category": "OLED SH1106",
+  "blocks": {
+    "beginOled": "start OLED at I2C address @ADDRESS (60 or 61)",
+    "oledReady": "OLED ready?",
+    "oledContrast": "set OLED contrast @LEVEL (0–255)",
+    "oledPower": "OLED screen @ON (1 on, 0 off)",
+    "startOledFrame": "start new OLED frame",
+    "sendOledPage": "show OLED strip and advance",
+    "oledText": "write at x @X y @Y width @WIDTH scale @SCALE text @TEXT",
+    "oledNumber": "write at x @X y @Y scale @SCALE number @VALUE decimal places @DECIMALS",
+    "oledPixel": "pixel x @X y @Y on @ON (1 yes, 0 no)",
+    "oledLine": "line from x @X0 y @Y0 to x @X1 y @Y1",
+    "oledRectangle": "rectangle x @X y @Y width @WIDTH height @HEIGHT filled @FILL (1 yes, 0 no)",
+    "oledCircle": "circle center x @X y @Y radius @RADIUS filled @FILL (1 yes, 0 no)",
+    "oledBattery": "battery x @X y @Y charge @PERCENT %",
+    "oledIcon": "icon x @X y @Y type @SYMBOL (1 check, 2 warning, 3 drop)",
+    "oledBar": "vertical bar x @X baseline y @BASE width @WIDTH height @HEIGHT",
+    "resetOledCurve": "start new OLED curve",
+    "plotOledPoint": "add point to curve x @X y @Y"
+  }
+}
