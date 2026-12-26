@@ -1,0 +1,24 @@
+{
+  "name": "OLED SH1106 per mBlock",
+  "description": "Disegna testi, simboli e grafici sul display OLED I²C 128×64 in modalità Carica",
+  "category": "OLED SH1106",
+  "blocks": {
+    "beginOled": "avvia OLED all'indirizzo I²C @ADDRESS (60 o 61)",
+    "oledReady": "OLED pronto?",
+    "oledContrast": "imposta contrasto OLED @LEVEL (0–255)",
+    "oledPower": "schermo OLED @ON (1 acceso, 0 spento)",
+    "startOledFrame": "inizia nuova schermata OLED",
+    "sendOledPage": "mostra fascia OLED e passa alla successiva",
+    "oledText": "scrivi a x @X y @Y larghezza @WIDTH scala @SCALE testo @TEXT",
+    "oledNumber": "scrivi a x @X y @Y scala @SCALE numero @VALUE decimali @DECIMALS",
+    "oledPixel": "pixel x @X y @Y acceso @ON (1 sì, 0 no)",
+    "oledLine": "linea da x @X0 y @Y0 a x @X1 y @Y1",
+    "oledRectangle": "rettangolo x @X y @Y larghezza @WIDTH altezza @HEIGHT pieno @FILL (1 sì, 0 no)",
+    "oledCircle": "cerchio centro x @X y @Y raggio @RADIUS pieno @FILL (1 sì, 0 no)",
+    "oledBattery": "batteria x @X y @Y carica @PERCENT %",
+    "oledIcon": "simbolo x @X y @Y tipo @SYMBOL (1 spunta, 2 avviso, 3 goccia)",
+    "oledBar": "barra verticale x @X base y @BASE larghezza @WIDTH altezza @HEIGHT",
+    "resetOledCurve": "inizia nuova curva OLED",
+    "plotOledPoint": "aggiungi punto alla curva x @X y @Y"
+  }
+}

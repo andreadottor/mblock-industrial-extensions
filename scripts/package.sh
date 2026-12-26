@@ -10,7 +10,7 @@ temp=$(mktemp -d)
 trap 'rm -rf -- "$temp"' EXIT
 mkdir -p "$root/dist"
 python3 "$root/scripts/builder.py" package "$temp" "$driver" "$rf24"
-for extension in modbus-rtu lora nrf24; do
+for extension in modbus-rtu lora nrf24 oled; do
     tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
         -C "$temp" -czf "$root/dist/$extension-builder.tar.gz" "$extension"
 done

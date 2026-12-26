@@ -27,7 +27,8 @@ driver sources under distinctive filenames and their upstream MIT license.
 3. Enter the ID, version and English name from the worksheet. Enter the
    corresponding one-line description: “Read Modbus RTU registers over
    RS485 in Upload mode” “Send and receive LoRa text in Upload mode”, or “Send and receive
-   2.4 GHz text in Upload mode”.
+   2.4 GHz text in Upload mode”. For OLED use “Draw text, symbols and charts
+   on a 128×64 I2C OLED in Upload mode”.
 4. Upload all the files *inside* the bundle's `src/` via **Add source file**
    (default template) or **Transcode settings → Source file** (Universal).
    Check each appears as `src/<filename>`. SPI is the Arduino core library.
@@ -39,7 +40,7 @@ driver sources under distinctive filenames and their upstream MIT license.
    **Number**, **Boolean** or **String** shape, and enter the English label.
    Use the Builder's parameter control (space plus `@`) and enter the exact
    uppercase input name, type and default from the worksheet. Keep Number
-   inputs numeric and the transmit input String with numeric priority off.
+   inputs numeric and String inputs with numeric priority off.
    Keep the reading checkbox and default transcoding event option off.
 7. For each block, open **Upload transcode**. Paste the quoted header
    from the worksheet into **include**. Paste the example verbatim into
@@ -74,6 +75,23 @@ for the radio-only and Modbus + radio projects. Compare code with
 projects through mBlock desktop. Keep the candidate in test artifacts until
 the official export and client checks are available.
 
+## OLED export
+
+Use `dist/oled-builder.tar.gz` for `industrial_oled_sh1106`. Upload all three
+files in `src/`. Check that the generated sketch links Arduino AVR Wire
+with `setWireTimeout` support. Use `oled.mext` as the export filename.
+The offline candidate of the same name is a separate desktop test artifact.
+
+Check all 17 blocks in Italian and English. Compare the code with
+`.toolchain/build/fixtures/builder_oled/` and
+`.toolchain/build/fixtures/builder_modbus_oled/`. Test a text literal with
+Italian accents, a joined string, and a numeric reporter. Check that the
+eight repetitions include the drawing blocks and end with `sendPage()`.
+Compile, upload, save and reopen the two [OLED lessons](oled-teacher.md#attività-e-collaudo).
+Record the desktop and Uno device versions, generated code, memory usage
+and [bench results](hardware-test-plan.md). Keep the candidate in test
+artifacts until the official export and client checks are available.
+
 ## Modbus and LoRa client acceptance
 
 1. Drag both official exports into the desktop client and select **Devices →
@@ -97,19 +115,20 @@ the official export and client checks are available.
 ## Prepare a GitHub Release
 
 Use a regular Chrome window on a trusted workstation to sign in to Extension
-Builder and download both private exports. Complete the desktop checklist and
+Builder and download all four private exports. Complete the desktop checklist and
 record the app and device versions, language checks, generated code and
-compilation in the release notes. Keep the two original files under their
+compilation in the release notes. Keep the original files under their
 release names. On subsequent exports edit the existing private entries by
 their stable ID and increment their versions.
 
 Push a version tag (`vX.Y.Z`) that matches all extension definitions. After
 verification, CI creates a GitHub Release draft with generated notes, MEXT
 candidates, checksums and the Arduino memory report. In the draft, replace the
-MEXT candidates with the verified `modbus-rtu.mext`, `lora.mext` and `nrf24.mext` exports.
+MEXT candidates with the verified `modbus-rtu.mext`, `lora.mext`, `nrf24.mext`
+and `oled.mext` exports.
 Run **Prepare MEXT release** from Actions for the same tag. It checks the ZIPs and
 extension identities, refreshes `SHA256SUMS` and attaches the installation
-and nRF24 teacher guides.
+guide and the nRF24 and OLED teacher guides.
 Record the desktop and hardware results in the draft before publishing.
 
 The [format analysis](mext-format.md) documents the offline candidates and

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXTENSIONS = ("modbus-rtu", "lora", "nrf24")
+EXTENSIONS = ("modbus-rtu", "lora", "nrf24", "oled")
 RF24_FILES = ("RF24.cpp", "RF24.h", "RF24_config.h", "nRF24L01.h")
 PLACEHOLDER = re.compile(r"/\*\{([A-Z][A-Z0-9]*)\}\*/")
 LABEL_ARGUMENT = re.compile(r" @([A-Z][A-Z0-9]*)\b")
@@ -126,6 +126,8 @@ def render_fixture(definitions, destination):
         body += ['    industrialLoRa.send(String("packet ") + String(numericResult));']
     if any(definition["id"] == "industrial_nrf24_p2p" for definition in definitions):
         body += ['    industrialNrf24.send(String("packet ") + String(numericResult));']
+    if any(definition["id"] == "industrial_oled_sh1106" for definition in definitions):
+        body += ['    industrialOled.text(0, 0, 128, 1, String("Value ") + String(numericResult));']
     body += ["}", ""]
     (destination / f"{destination.name}.ino").write_text("\n".join(includes + [""] + body))
 
@@ -161,6 +163,7 @@ def main():
         fixtures = {
             "builder_modbus": (0,), "builder_lora": (1,), "builder_combined": (0, 1),
             "builder_nrf24": (2,), "builder_modbus_nrf24": (0, 2),
+            "builder_oled": (3,), "builder_modbus_oled": (0, 3),
         }
         for name, indices in fixtures.items():
             directory = target / name

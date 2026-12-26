@@ -11,10 +11,13 @@ Per il corso con il modulo a 2,4 GHz segui la
 [guida docente nRF24L01+](nrf24-teacher.md). L’installazione della relativa
 estensione usa il file `nrf24.mext` e la categoria **nRF24L01+**.
 
+Per il display da 1,3″ segui la [guida OLED](oled-teacher.md). Il file
+`oled.mext` aggiunge la categoria **OLED SH1106**.
+
 1. Apri mBlock 5 desktop. In **Dispositivi** aggiungi **Arduino Uno**.
 2. Trascina i file `.mext` richiesti dalla lezione nella finestra. Con l'Uno selezionato,
-   apri **Estensioni → Estensioni dispositivo**. Aggiungi Modbus RTU, LoRa
-   o entrambi, secondo la lezione.
+   apri **Estensioni → Estensioni dispositivo**. Aggiungi le categorie
+   richieste dalla lezione.
 3. Collega l'Uno via USB e seleziona la porta. Se c'è lo shield RS485,
    porta il selettore su **PROG/OFF**.
 4. Seleziona **Upload**. Crea uno script sotto l'evento di avvio Arduino.

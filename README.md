@@ -21,7 +21,7 @@ Nightly builds pass automated tests, Arduino Uno compilation and MEXT structural
 checks. Desktop compatibility and hardware acceptance require separate testing.
 Versioned releases stay in draft until acceptance is confirmed.
 
-Three independent open-source device extensions for **Arduino Uno R3** in
+Four independent open-source device extensions for **Arduino Uno R3** in
 **mBlock 5 desktop Upload mode**. Students program the application with
 visual blocks. The Arduino C++ libraries implement hardware communication.
 
@@ -30,17 +30,20 @@ visual blocks. The Arduino C++ libraries implement hardware communication.
 | Modbus RTU for mBlock | 11 | DFR0259 in AUTO, SEN0604, or another 8N1 Modbus RTU device with FC03/FC04 |
 | LoRa for mBlock | 17 | Dragino 868 MHz LoRa Shield or a level-shifted SX1276/RFM95 breakout, point-to-point |
 | nRF24L01+ for mBlock | 8 | Two nRF24L01+ PA+LNA modules at 2.4 GHz, point-to-point |
+| OLED SH1106 for mBlock | 17 | 1.3-inch 128×64 I²C display at 0x3C or 0x3D |
 
 ## Start here
 
 - **Docenti e studenti** · [Installazione in mBlock](docs/installation.md),
   [collegamenti](docs/wiring.md) e [cinque lezioni in italiano](docs/teaching-guide.md).
+- **Display OLED** · [Guida in italiano](docs/oled-teacher.md),
+  [scheda progetto](examples/08-oled-project/README.md) e [grafici](examples/09-oled-charts/README.md).
 - **Extension maintainers** · [Export through Makeblock](docs/mblock-extension-builder.md),
   [architecture and dependency versions](docs/architecture.md), and
   [verification and memory measurements](docs/verification.md).
 - **Bench tests** · [Pinout and coexistence](docs/hardware.md),
   [Modbus contract](docs/modbus-rtu.md), [LoRa contract and RF conditions](docs/lora.md),
-  and [acceptance plan](docs/hardware-test-plan.md).
+  [OLED contract](docs/oled.md) and [acceptance plan](docs/hardware-test-plan.md).
 
 ## Compile and package on Ubuntu or Paseo
 
@@ -57,8 +60,8 @@ bash scripts/package.sh
 
 The Paseo **package** script also runs `scripts/package.sh`. The command writes
 deterministic desktop candidates `dist/modbus-rtu.mext`, `dist/lora.mext`
-and `dist/nrf24.mext`, plus three Builder source bundles. The build writes `dist/memory.md`.
-CI supplies the three candidates as test artifacts and publishes the Modbus and LoRa candidates in the Nightly Build
+`dist/nrf24.mext` and `dist/oled.mext`, plus four Builder source bundles. The build writes `dist/memory.md`.
+CI supplies the four candidates as test artifacts and publishes the Modbus and LoRa candidates in the Nightly Build
 pre-release on successful builds of `main`. See the [format analysis](docs/mext-format.md)
 and [three-block probe](docs/prototype/README.md) for reproduction and validation.
 

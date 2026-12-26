@@ -1,0 +1,337 @@
+{
+  "id": "industrial_oled_sh1106",
+  "version": "0.2.0",
+  "device": "Arduino Uno",
+  "platform": "mBlock PC",
+  "language": "ArduinoC",
+  "template": "Default Arduino",
+  "mode": "Upload",
+  "header": "\"src/IndustrialOled.h\"",
+  "category": {
+    "id": "industrial_oled_sh1106_blocks",
+    "color": "#215EB0",
+    "icon": "assets/category.svg"
+  },
+  "blocks": [
+    {
+      "id": "beginOled",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "ADDRESS",
+          "type": "Number",
+          "default": 60
+        }
+      ],
+      "code": "industrialOled.begin((/*{ADDRESS}*/));"
+    },
+    {
+      "id": "oledReady",
+      "type": "Boolean",
+      "inputs": [],
+      "code": "industrialOled.ready()"
+    },
+    {
+      "id": "oledContrast",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "LEVEL",
+          "type": "Number",
+          "default": 127
+        }
+      ],
+      "code": "industrialOled.contrast((/*{LEVEL}*/));"
+    },
+    {
+      "id": "oledPower",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "ON",
+          "type": "Number",
+          "default": 1
+        }
+      ],
+      "code": "industrialOled.power((/*{ON}*/));"
+    },
+    {
+      "id": "startOledFrame",
+      "type": "Command",
+      "inputs": [],
+      "code": "industrialOled.startFrame();"
+    },
+    {
+      "id": "sendOledPage",
+      "type": "Command",
+      "inputs": [],
+      "code": "industrialOled.sendPage();"
+    },
+    {
+      "id": "oledText",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "Y",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "WIDTH",
+          "type": "Number",
+          "default": 128
+        },
+        {
+          "name": "SCALE",
+          "type": "Number",
+          "default": 1
+        },
+        {
+          "name": "TEXT",
+          "type": "String",
+          "default": "Umidità del terreno"
+        }
+      ],
+      "code": "industrialOled.text((/*{X}*/), (/*{Y}*/), (/*{WIDTH}*/), (/*{SCALE}*/), (/*{TEXT}*/));"
+    },
+    {
+      "id": "oledNumber",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "Y",
+          "type": "Number",
+          "default": 16
+        },
+        {
+          "name": "SCALE",
+          "type": "Number",
+          "default": 2
+        },
+        {
+          "name": "VALUE",
+          "type": "Number",
+          "default": 23.5
+        },
+        {
+          "name": "DECIMALS",
+          "type": "Number",
+          "default": 1
+        }
+      ],
+      "code": "industrialOled.number((/*{X}*/), (/*{Y}*/), (/*{SCALE}*/), (/*{VALUE}*/), (/*{DECIMALS}*/));"
+    },
+    {
+      "id": "oledPixel",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "Number",
+          "default": 10
+        },
+        {
+          "name": "Y",
+          "type": "Number",
+          "default": 10
+        },
+        {
+          "name": "ON",
+          "type": "Number",
+          "default": 1
+        }
+      ],
+      "code": "industrialOled.pixel((/*{X}*/), (/*{Y}*/), (/*{ON}*/));"
+    },
+    {
+      "id": "oledLine",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X0",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "Y0",
+          "type": "Number",
+          "default": 12
+        },
+        {
+          "name": "X1",
+          "type": "Number",
+          "default": 127
+        },
+        {
+          "name": "Y1",
+          "type": "Number",
+          "default": 12
+        }
+      ],
+      "code": "industrialOled.line((/*{X0}*/), (/*{Y0}*/), (/*{X1}*/), (/*{Y1}*/));"
+    },
+    {
+      "id": "oledRectangle",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "Y",
+          "type": "Number",
+          "default": 16
+        },
+        {
+          "name": "WIDTH",
+          "type": "Number",
+          "default": 32
+        },
+        {
+          "name": "HEIGHT",
+          "type": "Number",
+          "default": 20
+        },
+        {
+          "name": "FILL",
+          "type": "Number",
+          "default": 0
+        }
+      ],
+      "code": "industrialOled.rectangle((/*{X}*/), (/*{Y}*/), (/*{WIDTH}*/), (/*{HEIGHT}*/), (/*{FILL}*/));"
+    },
+    {
+      "id": "oledCircle",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "Number",
+          "default": 64
+        },
+        {
+          "name": "Y",
+          "type": "Number",
+          "default": 32
+        },
+        {
+          "name": "RADIUS",
+          "type": "Number",
+          "default": 10
+        },
+        {
+          "name": "FILL",
+          "type": "Number",
+          "default": 0
+        }
+      ],
+      "code": "industrialOled.circle((/*{X}*/), (/*{Y}*/), (/*{RADIUS}*/), (/*{FILL}*/));"
+    },
+    {
+      "id": "oledBattery",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "Number",
+          "default": 106
+        },
+        {
+          "name": "Y",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "PERCENT",
+          "type": "Number",
+          "default": 75
+        }
+      ],
+      "code": "industrialOled.battery((/*{X}*/), (/*{Y}*/), (/*{PERCENT}*/));"
+    },
+    {
+      "id": "oledIcon",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "Y",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "SYMBOL",
+          "type": "Number",
+          "default": 3
+        }
+      ],
+      "code": "industrialOled.icon((/*{X}*/), (/*{Y}*/), (/*{SYMBOL}*/));"
+    },
+    {
+      "id": "oledBar",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "Number",
+          "default": 10
+        },
+        {
+          "name": "BASE",
+          "type": "Number",
+          "default": 62
+        },
+        {
+          "name": "WIDTH",
+          "type": "Number",
+          "default": 8
+        },
+        {
+          "name": "HEIGHT",
+          "type": "Number",
+          "default": 20
+        }
+      ],
+      "code": "industrialOled.bar((/*{X}*/), (/*{BASE}*/), (/*{WIDTH}*/), (/*{HEIGHT}*/));"
+    },
+    {
+      "id": "resetOledCurve",
+      "type": "Command",
+      "inputs": [],
+      "code": "industrialOled.resetCurve();"
+    },
+    {
+      "id": "plotOledPoint",
+      "type": "Command",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "Y",
+          "type": "Number",
+          "default": 32
+        }
+      ],
+      "code": "industrialOled.plot((/*{X}*/), (/*{Y}*/));"
+    }
+  ]
+}

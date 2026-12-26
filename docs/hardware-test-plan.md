@@ -18,6 +18,10 @@ antenna gain, jurisdiction, RF configuration and test date.
 | Combined nodes | With the legal RF configuration, run lesson 05. Confirm no surprise UART output, power dips or resets. Test a negative temperature, missing sensor, malformed packet and absent receiver |
 | Persistence | Save the two combined projects and four earlier projects from mBlock. Restart the client, reopen them and verify all blocks resolve under both languages |
 | Classroom soak | Run the chosen configuration for a lesson-length session with the actual board and approved antenna. Measure stack/heap margin for the real generated program and count dropped packets |
+| OLED wiring | Record module identity, supply and logic voltages, pull-ups, I²C address and A4/A5 routing. Confirm the controller and the 128×64 panel geometry |
+| OLED layout | Run lessons 08 and 09. Confirm wrapping, accents, battery outline, curve continuity and bar heights. Draw a 128×64 outline and check all four edges. Verify contrast and display off/on |
+| OLED recovery | Start with the wrong address and check the ready reporter. Select the correct address and repeat initialization. Verify that a blank eight-page frame clears the panel |
+| OLED current | Measure current for the project screen at two contrast settings and with the panel off. Record supply voltage, measurement point and image content |
 
 These are pending hardware/client tests. Native tests and local AVR
 compilation evidence are in [verification.md](verification.md).

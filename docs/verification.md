@@ -12,7 +12,9 @@ bound, rather than a runtime high-water measurement.
 | builder_lora | 7290 | 215 | 1833 | 4 |
 | builder_modbus | 3682 | 229 | 1819 | 4 |
 | builder_modbus_nrf24 | 7868 | 322 | 1726 | 4 |
+| builder_modbus_oled | 12220 | 641 | 1407 | 4 |
 | builder_nrf24 | 4726 | 104 | 1944 | 4 |
+| builder_oled | 9086 | 423 | 1625 | 4 |
 | builder_probe | 860 | 11 | 2037 | 4 |
 | 01-soil-sensor | 4164 | 231 | 1817 | 4 |
 | 02-multiple-sensors | 4402 | 261 | 1787 | 4 |
@@ -23,6 +25,8 @@ bound, rather than a runtime high-water measurement.
 | nrf24_receiver | 4820 | 267 | 1781 | 4 |
 | nrf24_sender | 3856 | 94 | 1954 | 4 |
 | nrf24_soil | 8582 | 310 | 1738 | 4 |
+| 08-oled-project | 8582 | 459 | 1589 | 4 |
+| 09-oled-charts | 7048 | 399 | 1649 | 4 |
 
 Each row's four warnings are the AVR core's unused `tag` parameters in
 `cores/arduino/new.cpp`. No project or radio driver warnings were emitted.
@@ -48,12 +52,13 @@ program before setting a classroom runtime limit.
 | An empty frame leaves continuous RX active and the next valid packet is received | `emptyFrameKeepsContinuousReception` |
 | A send discards unread RX before reusing the FIFO and preserves the last cached message | `sendDiscardsUnreadFrameBeforeReusingFifo` |
 | nRF24 initialization, grouping, payload bounds, ACK failure, RX freshness and recovery | `tests/nrf24/nrf24_test.cpp` with an RF24 fake |
+| SH1106 initialization, page and column addressing, Wire limits, NACK recovery, text layout, accents, clipping, indicators and curves | `tests/oled/oled_test.cpp` reconstructs the screen from fake I²C transactions |
 
-`scripts/test.sh` uses UBSan for the native tests, checks all 36 block
+`scripts/test.sh` uses UBSan for the native tests, checks all 53 block
 definitions against both locales, and runs an SPI register fake against
 the wrapper and actual patched driver. It also checks the generated MEXT
 runtime, member allowlist, source and license bytes, and reproducibility.
-`scripts/build.sh` compiles six local fixtures and all nine lesson sketches.
+`scripts/build.sh` compiles eight local fixtures and all eleven lesson sketches.
 `scripts/package.sh` produces the offline MEXT candidates and the manual
 Builder bundles. See the [format analysis](mext-format.md) for client checks.
 The local actionlint 1.7.7 check skipped its unsupported diagnostic for
@@ -64,3 +69,7 @@ transcode comparison or upload was performed for nRF24. Physical radio
 behavior, shield coexistence and electrical conditions remain in the
 [nRF24 bench checklist](nrf24-teacher.md#collaudo-prima-della-lezione) and
 [LoRa bench checklist](hardware-test-plan.md).
+
+OLED verification covers local compilation, native tests and offline
+packaging. Desktop import, generated-code inspection, official export,
+upload, panel alignment and current measurements remain pending.

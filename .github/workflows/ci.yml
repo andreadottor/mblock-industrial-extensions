@@ -37,6 +37,7 @@ jobs:
             dist/modbus-rtu-builder.tar.gz
             dist/lora-builder.tar.gz
             dist/nrf24-builder.tar.gz
+            dist/oled-builder.tar.gz
             dist/memory.md
       - name: Verify MEXT candidates and record checksums
         id: checksums
@@ -45,6 +46,7 @@ jobs:
           cd dist
           sha256sum modbus-rtu.mext lora.mext memory.md > SHA256SUMS
           sha256sum nrf24.mext > SHA256SUMS.nrf24
+          sha256sum oled.mext > SHA256SUMS.oled
           echo "built_at=$(date -u +'%Y-%m-%d %H:%M:%S UTC')" >> "$GITHUB_OUTPUT"
       - name: Check extension versions against the release tag
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -55,7 +57,7 @@ jobs:
             echo "Expected a release tag in the form vX.Y.Z."
             exit 1
           fi
-          for extension in modbus-rtu lora nrf24; do
+          for extension in modbus-rtu lora nrf24 oled; do
             version=$(jq -er .version "extensions/$extension/blocks/definition.json")
             if [[ "v$version" != "$RELEASE_TAG" ]]; then
               echo "$extension declares $version, but the release tag is $RELEASE_TAG."
@@ -78,6 +80,13 @@ jobs:
           path: |
             dist/nrf24.mext
             dist/SHA256SUMS.nrf24
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oled-candidate-for-desktop-testing
+          if-no-files-found: error
+          path: |
+            dist/oled.mext
+            dist/SHA256SUMS.oled
 
   release:
     needs: verify
@@ -99,13 +108,19 @@ jobs:
         with:
           name: nrf24-candidate-for-desktop-testing
           path: release-assets
+      - uses: actions/download-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: oled-candidate-for-desktop-testing
+          path: release-assets
       - name: Verify release assets
         working-directory: release-assets
         run: |
           sha256sum --check SHA256SUMS
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             sha256sum --check SHA256SUMS.nrf24
-            cat SHA256SUMS.nrf24 >> SHA256SUMS
+            sha256sum --check SHA256SUMS.oled
+            cat SHA256SUMS.nrf24 SHA256SUMS.oled >> SHA256SUMS
           fi
       - name: Publish nightly or prepare versioned draft
         env:
@@ -140,7 +155,7 @@ jobs:
                 --prerelease --latest=false --notes-file "$notes"
             fi
           else
-            assets+=(release-assets/nrf24.mext)
+            assets+=(release-assets/nrf24.mext release-assets/oled.mext)
             # Verify the tag still resolves to this build, including annotated tags.
             remote_tag=$(git ls-remote --exit-code origin "$GITHUB_REF" "$GITHUB_REF^{}")
             if ! grep -Fxq -e "$commit"$'\t'"$GITHUB_REF" -e "$commit"$'\t'"$GITHUB_REF^{}" <<< "$remote_tag"; then
