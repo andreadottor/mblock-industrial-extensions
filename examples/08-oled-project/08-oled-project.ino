@@ -7,7 +7,7 @@ void setup() {
     // Sample values. In a sensor lesson, read them once before starting the frame.
     const float humidity = 42.5;
     const int charge = 75;
-    const String description("La serra misura l'umidità del terreno.");
+    const String description("Misura l'umidità del terreno.");
     const String status("Irrigazione in pausa");
 
     industrialOled.startFrame();

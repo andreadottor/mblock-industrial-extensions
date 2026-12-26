@@ -14,7 +14,7 @@ Inserisci questi blocchi nell'ordine indicato dentro **ripeti 8 volte**.
 | Scrivi testo | x 0, y 0, larghezza 102, scala 1, “Serra smart” |
 | Batteria | x 106, y 0, carica `carica` |
 | Linea | da (0, 11) a (127, 11) |
-| Scrivi testo | x 0, y 15, larghezza 128, scala 1, “La serra misura l'umidità del terreno.” |
+| Scrivi testo | x 0, y 15, larghezza 128, scala 1, “Misura l'umidità del terreno.” |
 | Simbolo | x 0, y 35, tipo 3 |
 | Scrivi numero | x 16, y 33, scala 2, numero `umidità`, 1 decimale |
 | Scrivi testo | x 68, y 33, larghezza 60, scala 2, “%” |

@@ -25,7 +25,7 @@ bound, rather than a runtime high-water measurement.
 | nrf24_receiver | 4820 | 267 | 1781 | 4 |
 | nrf24_sender | 3856 | 94 | 1954 | 4 |
 | nrf24_soil | 8582 | 310 | 1738 | 4 |
-| 08-oled-project | 8592 | 469 | 1579 | 4 |
+| 08-oled-project | 8582 | 459 | 1589 | 4 |
 | 09-oled-charts | 7048 | 399 | 1649 | 4 |
 
 Each row's four warnings are the AVR core's unused `tag` parameters in
