@@ -115,19 +115,20 @@ artifacts until the official export and client checks are available.
 ## Prepare a GitHub Release
 
 Use a regular Chrome window on a trusted workstation to sign in to Extension
-Builder and download both private exports. Complete the desktop checklist and
+Builder and download all four private exports. Complete the desktop checklist and
 record the app and device versions, language checks, generated code and
-compilation in the release notes. Keep the two original files under their
+compilation in the release notes. Keep the original files under their
 release names. On subsequent exports edit the existing private entries by
 their stable ID and increment their versions.
 
 Push a version tag (`vX.Y.Z`) that matches all extension definitions. After
 verification, CI creates a GitHub Release draft with generated notes, MEXT
 candidates, checksums and the Arduino memory report. In the draft, replace the
-MEXT candidates with the verified `modbus-rtu.mext`, `lora.mext` and `nrf24.mext` exports.
+MEXT candidates with the verified `modbus-rtu.mext`, `lora.mext`, `nrf24.mext`
+and `oled.mext` exports.
 Run **Prepare MEXT release** from Actions for the same tag. It checks the ZIPs and
 extension identities, refreshes `SHA256SUMS` and attaches the installation
-and nRF24 teacher guides.
+guide and the nRF24 and OLED teacher guides.
 Record the desktop and hardware results in the draft before publishing.
 
 The [format analysis](mext-format.md) documents the offline candidates and

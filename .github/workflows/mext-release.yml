@@ -51,6 +51,10 @@ jobs:
             extensions+=(nrf24)
             docs+=(docs/nrf24-teacher.md)
           fi
+          if [[ -f extensions/oled/blocks/definition.json ]]; then
+            extensions+=(oled)
+            docs+=(docs/oled-teacher.md)
+          fi
           files=()
           for extension in "${extensions[@]}"; do
             file="$extension.mext"
