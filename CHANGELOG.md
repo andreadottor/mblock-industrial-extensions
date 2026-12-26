@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1
+
+- Aligned all four extension definitions and Arduino library versions with
+  the release tag after the v0.3.0 prerelease failed the version check.
+- Added the SH1106 OLED extension for Arduino Uno with 17 bilingual blocks
+  for wrapped text, shapes, battery charge, curves and bars.
+- Added an Italian OLED guide and two examples covering a greenhouse display
+  and a sine curve with vertical bars.
+- Included OLED in versioned release drafts, export checks and checksums.
+
 ## 0.2.0
 
 - Added the point-to-point nRF24L01+ extension for Arduino Uno, with eight
